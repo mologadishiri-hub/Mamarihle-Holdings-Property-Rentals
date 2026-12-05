@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project Architecture
+
+- **Centralized rental catalogue (`src/data/properties.ts`)**: All locations, room listings, availability statuses, gallery slides, and business contact fields live in one typed module so new locations or rooms can be added and updated without touching page components.
+- **Multi-page TanStack Router structure**: Home (`/`), About Us (`/about`), Our Properties (`/properties`), Available Rooms (`/rooms`), and Contact & Enquiries (`/contact`) are separate routes sharing the `SiteLayout` shell in `src/routes/__root.tsx`, using typed search parameters to pre-fill room enquiries.

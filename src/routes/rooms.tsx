@@ -1,0 +1,157 @@
+import { useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Info } from "lucide-react";
+import { GoldParticles } from "@/components/GoldParticles";
+import { RevealSection } from "@/components/RevealSection";
+import { RoomCard } from "@/components/RoomCard";
+import {
+  PROPERTY_LOCATIONS,
+  ROOM_LISTINGS,
+  type LocationSlug,
+} from "@/data/properties";
+import { cn } from "@/lib/utils";
+
+const VALID_LOCATIONS: LocationSlug[] = ["white-city", "vusmuz", "mhluzi"];
+
+function isLocationSlug(value: unknown): value is LocationSlug {
+  return typeof value === "string" && VALID_LOCATIONS.includes(value as LocationSlug);
+}
+
+export const Route = createFileRoute("/rooms")({
+  validateSearch: (search: Record<string, unknown>): { location?: LocationSlug } => {
+    if (isLocationSlug(search["location"])) {
+      return { location: search["location"] };
+    }
+    return {};
+  },
+  head: () => ({
+    meta: [
+      { title: "Available Rooms | Mamarihle Holdings – Property Rentals" },
+      {
+        name: "description",
+        content:
+          "Browse residential rental rooms in White City, Vusmuz, and Mhluzi with clear monthly Rand pricing, facilities, and occupancy details.",
+      },
+      { property: "og:title", content: "Available Rooms | Mamarihle Holdings" },
+      {
+        property: "og:description",
+        content:
+          "View rental rooms by location, monthly Rand pricing, room facilities, and availability.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: RoomsPage,
+});
+
+function RoomsPage() {
+  const { location: initialLocation } = Route.useSearch();
+  const [selectedLocation, setSelectedLocation] = useState<LocationSlug | "all">(
+    initialLocation ?? "all",
+  );
+  const [availableOnly, setAvailableOnly] = useState(false);
+
+  const filteredRooms = ROOM_LISTINGS.filter((room) => {
+    if (selectedLocation !== "all" && room.locationSlug !== selectedLocation) return false;
+    if (availableOnly && room.availability !== "available") return false;
+    return true;
+  });
+
+  return (
+    <>
+      <section className="relative overflow-hidden bg-charcoal text-ivory">
+        <GoldParticles density={22} />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">
+            Available Rooms
+          </p>
+          <h1 className="mt-3 font-serif text-4xl font-semibold text-ivory sm:text-5xl">
+            Residential Accommodation Listings
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80">
+            Browse rooms by location and review each room's specific facilities, suitable occupancy,
+            and monthly rental in South African Rand (R).
+          </p>
+        </div>
+      </section>
+
+      <RevealSection className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="flex items-start gap-3 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3.5 text-xs leading-relaxed text-charcoal sm:text-sm">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+          <p>
+            <strong>Sample Listings Notice:</strong> Prices, availability, and temporary photo
+            placeholders shown below are sample entries within the R700–R2,500/month indicative
+            range. Genuine property photographs and verified room details will be updated directly
+            as rooms become available.
+          </p>
+        </div>
+
+        {/* Filter Controls */}
+        <div className="mt-8 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-center">
+          <div role="group" aria-label="Filter by location" className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedLocation("all")}
+              className={cn(
+                "rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200",
+                selectedLocation === "all"
+                  ? "bg-charcoal text-ivory shadow-sm"
+                  : "border border-border bg-card text-charcoal hover:border-gold",
+              )}
+            >
+              All Locations ({ROOM_LISTINGS.length})
+            </button>
+            {PROPERTY_LOCATIONS.map((loc) => {
+              const count = ROOM_LISTINGS.filter((r) => r.locationSlug === loc.slug).length;
+              const active = selectedLocation === loc.slug;
+              return (
+                <button
+                  key={loc.slug}
+                  type="button"
+                  onClick={() => setSelectedLocation(loc.slug)}
+                  className={cn(
+                    "rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200",
+                    active
+                      ? "bg-charcoal text-ivory shadow-sm"
+                      : "border border-border bg-card text-charcoal hover:border-gold",
+                  )}
+                >
+                  {loc.name} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs font-medium text-charcoal">
+            <input
+              type="checkbox"
+              checked={availableOnly}
+              onChange={(e) => setAvailableOnly(e.target.checked)}
+              className="h-4 w-4 rounded border-border accent-gold"
+            />
+            Show available only
+          </label>
+        </div>
+
+        {/* Room Grid */}
+        {filteredRooms.length > 0 ? (
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredRooms.map((room) => (
+              <RoomCard key={room.id} room={room} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-10 rounded-xl border border-border bg-card p-10 text-center">
+            <p className="font-serif text-xl font-semibold text-charcoal">
+              No rooms match your current filter
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Try viewing all locations or turning off the availability filter.
+            </p>
+          </div>
+        )}
+      </RevealSection>
+    </>
+  );
+}
