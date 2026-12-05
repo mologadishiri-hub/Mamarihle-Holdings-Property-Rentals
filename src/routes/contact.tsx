@@ -1,6 +1,15 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import {
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { GoldParticles } from "@/components/GoldParticles";
@@ -8,8 +17,15 @@ import { RevealSection } from "@/components/RevealSection";
 import {
   BUSINESS_CONTACT,
   PROPERTY_LOCATIONS,
+  RENTAL_PROCESS_STEPS,
   type LocationSlug,
 } from "@/data/properties";
+import { submitViewingAppointment } from "@/lib/viewings.functions";
+import {
+  VIEWING_TIME_SLOTS,
+  getTodayIsoDate,
+  validateViewingAppointment,
+} from "@/lib/viewings.validation";
 
 const VALID_LOCATIONS: LocationSlug[] = ["white-city", "vusimuzi", "mhluzi"];
 
@@ -32,17 +48,17 @@ export const Route = createFileRoute("/contact")({
   },
   head: () => ({
     meta: [
-      { title: "Contact & Enquiries | Mamarihle Holdings – Property Rentals" },
+      { title: "Book a Viewing & Contact | Mamarihle Holdings – Property Rentals" },
       {
         name: "description",
         content:
-          "Enquire about residential accommodation in White City, Vusimuzi, or Mhluzi with Mamarihle Holdings.",
+          "Book a room viewing appointment in White City, Vusimuzi, or Mhluzi and learn how renting works with Mamarihle Holdings.",
       },
-      { property: "og:title", content: "Contact & Enquiries | Mamarihle Holdings" },
+      { property: "og:title", content: "Book a Viewing & Contact | Mamarihle Holdings" },
       {
         property: "og:description",
         content:
-          "Send a rental enquiry or request viewing details for White City, Vusimuzi, and Mhluzi.",
+          "Book a room viewing appointment for White City, Vusimuzi, or Mhluzi.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -53,6 +69,8 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const { location: initialLocation, room: initialRoom } = Route.useSearch();
+  const saveViewing = useServerFn(submitViewingAppointment);
+  const todayIso = getTodayIsoDate();
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -60,28 +78,56 @@ function ContactPage() {
   const [location, setLocation] = useState<string>(initialLocation ?? "white-city");
   const [occupancy, setOccupancy] = useState("Single individual");
   const [roomInterest, setRoomInterest] = useState(initialRoom ?? "");
+  const [preferredDate, setPreferredDate] = useState("");
+  const [preferredTime, setPreferredTime] = useState<string>(VIEWING_TIME_SLOTS[0]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const selectedLocationName =
+    PROPERTY_LOCATIONS.find((l) => l.slug === location)?.name ?? location;
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !phone.trim()) {
-      setError("Please enter your full name and a contact phone number.");
+    const payload = {
+      fullName,
+      phone,
+      email,
+      locationSlug: location,
+      occupancy,
+      roomInterest,
+      preferredDate,
+      preferredTime,
+      notes: message,
+    };
+
+    const check = validateViewingAppointment(payload, todayIso);
+    if (!check.ok) {
+      setError(check.error);
       return;
     }
-    if (phone.replace(/\D/g, "").length < 7) {
-      setError("Please enter a valid contact phone number.");
-      return;
-    }
+
     setError(null);
-    setSubmitted(true);
-    toast.success("Enquiry recorded in preview mode.");
+    setSubmitting(true);
+    try {
+      const result = await saveViewing({ data: payload });
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setSubmitted(true);
+      toast.success("Viewing appointment request saved.");
+    } catch {
+      setError("Could not submit your viewing request right now. Please try again or reach us on WhatsApp.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const whatsappUrl = BUSINESS_CONTACT.whatsappNumber
     ? `https://wa.me/${BUSINESS_CONTACT.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
-        `Hello Mamarihle Holdings, I would like to enquire about accommodation${roomInterest ? ` (${roomInterest})` : ""}.`,
+        `Hello Mamarihle Holdings, I would like to book a room viewing in ${selectedLocationName}${roomInterest ? ` (${roomInterest})` : ""}${preferredDate ? ` on ${preferredDate} (${preferredTime})` : ""}.`,
       )}`
     : null;
 
@@ -91,27 +137,28 @@ function ContactPage() {
         <GoldParticles density={22} />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">
-            Contact & Enquiries
+            Viewing Appointments &amp; Contact
           </p>
           <h1 className="mt-3 font-serif text-4xl font-semibold text-ivory sm:text-5xl">
-            Enquire About Accommodation
+            Book a Room Viewing
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80">
-            Complete the form below to ask about room availability, facilities, or viewing
-            arrangements across White City, Vusimuzi, and Mhluzi.
+            Choose your preferred location, date, and time to book a room viewing in White City,
+            Vusimuzi, or Mhluzi. Exact street addresses are shared once your viewing is confirmed.
           </p>
         </div>
       </section>
 
       <RevealSection className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
-          {/* Enquiry Form */}
+          {/* Viewing Appointment Form */}
           <div className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
             <h2 className="font-serif text-2xl font-semibold text-charcoal">
-              Rental Enquiry Form
+              Book a Room Viewing Appointment
             </h2>
             <p className="mt-1.5 text-sm text-muted-foreground">
-              Let us know which area and room type you are interested in.
+              No upfront payment is required to view a room. Payment happens by bank transfer only
+              after viewing and signing a lease agreement.
             </p>
 
             {submitted ? (
@@ -120,29 +167,36 @@ function ContactPage() {
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
                     <h3 className="font-serif text-lg font-semibold text-charcoal">
-                      Thank you, {fullName}
+                      Viewing Request Received, {fullName}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-charcoal/85">
-                      Your enquiry for{" "}
-                      <strong>
-                        {PROPERTY_LOCATIONS.find((l) => l.slug === location)?.name ?? location}
-                      </strong>
-                      {roomInterest ? ` (${roomInterest})` : ""} has been captured in this preview.
-                      Once your official email or WhatsApp routing is connected, enquiries will be
-                      delivered directly to Mamarihle Holdings.
+                      Your viewing appointment request for <strong>{selectedLocationName}</strong>
+                      {roomInterest ? ` (${roomInterest})` : ""} on{" "}
+                      <strong>{preferredDate}</strong> ({preferredTime}) has been saved. Mamarihle
+                      Holdings will contact you on <strong>{phone}</strong> to confirm your viewing
+                      and share the exact address.
                     </p>
-                    <Button
-                      type="button"
-                      variant="outlineGold"
-                      size="sm"
-                      className="mt-4"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setMessage("");
-                      }}
-                    >
-                      Send Another Enquiry
-                    </Button>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      {whatsappUrl && (
+                        <Button asChild variant="gold" size="sm">
+                          <a href={whatsappUrl} target="_blank" rel="noreferrer">
+                            <MessageCircle className="h-4 w-4" />
+                            Follow Up on WhatsApp
+                          </a>
+                        </Button>
+                      )}
+                      <Button
+                        type="button"
+                        variant="outlineGold"
+                        size="sm"
+                        onClick={() => {
+                          setSubmitted(false);
+                          setMessage("");
+                        }}
+                      >
+                        Book Another Viewing
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -251,19 +305,60 @@ function ContactPage() {
                       type="text"
                       value={roomInterest}
                       onChange={(e) => setRoomInterest(e.target.value)}
-                      placeholder="e.g. Single room or couple suite"
+                      placeholder="e.g. Single room or couple room"
                       className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground/70 focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     />
                   </div>
                 </div>
 
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="preferredDate"
+                      className="block text-xs font-semibold text-charcoal"
+                    >
+                      Preferred Viewing Date *
+                    </label>
+                    <input
+                      id="preferredDate"
+                      type="date"
+                      required
+                      min={todayIso}
+                      value={preferredDate}
+                      onChange={(e) => setPreferredDate(e.target.value)}
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="preferredTime"
+                      className="block text-xs font-semibold text-charcoal"
+                    >
+                      Preferred Time Slot *
+                    </label>
+                    <select
+                      id="preferredTime"
+                      value={preferredTime}
+                      onChange={(e) => setPreferredTime(e.target.value)}
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                    >
+                      {VIEWING_TIME_SLOTS.map((slot) => (
+                        <option key={slot} value={slot}>
+                          {slot}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
                 <div>
                   <label htmlFor="message" className="block text-xs font-semibold text-charcoal">
-                    Message / Questions
+                    Additional Notes or Questions (Optional)
                   </label>
                   <textarea
                     id="message"
-                    rows={4}
+                    rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share your preferred move-in date, budget range, or questions about room facilities..."
@@ -271,8 +366,15 @@ function ContactPage() {
                   />
                 </div>
 
-                <Button type="submit" variant="gold" size="lg" className="w-full sm:w-auto">
-                  Submit Rental Enquiry
+                <Button
+                  type="submit"
+                  variant="gold"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                  disabled={submitting}
+                >
+                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                  {submitting ? "Booking Viewing..." : "Book Viewing Appointment"}
                 </Button>
               </form>
             )}
@@ -387,6 +489,38 @@ function ContactPage() {
               </ul>
             </div>
           </div>
+        </div>
+      </RevealSection>
+
+      {/* How Renting Works: 5-Step Process */}
+      <RevealSection className="border-t border-border/80 bg-secondary/40">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <h2 className="font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
+            How Renting Works
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            No online payments are taken on this website. Follow these five straightforward steps
+            from viewing a room to receiving your keys.
+          </p>
+
+          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {RENTAL_PROCESS_STEPS.map((item) => (
+              <li
+                key={item.step}
+                className="flex flex-col rounded-xl border border-border bg-card p-5"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-charcoal font-serif text-sm font-semibold text-gold">
+                  0{item.step}
+                </span>
+                <h3 className="mt-4 font-serif text-lg font-semibold text-charcoal">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </RevealSection>
     </>

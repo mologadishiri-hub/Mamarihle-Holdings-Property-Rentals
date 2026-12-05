@@ -5,7 +5,11 @@ import { Button } from "@/components/ui/button";
 import { GoldParticles } from "@/components/GoldParticles";
 import { RevealSection } from "@/components/RevealSection";
 import { RoomCard } from "@/components/RoomCard";
-import { PROPERTY_LOCATIONS, ROOM_LISTINGS } from "@/data/properties";
+import {
+  PROPERTY_LOCATIONS,
+  RENTAL_PROCESS_STEPS,
+  ROOM_LISTINGS,
+} from "@/data/properties";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,7 +66,7 @@ function HomePage() {
                   </Link>
                 </Button>
                 <Button asChild variant="outlineIvory" size="lg">
-                  <Link to="/contact">Send an Enquiry</Link>
+                  <Link to="/contact">Book a Viewing</Link>
                 </Button>
               </div>
             </div>
@@ -241,6 +245,46 @@ function HomePage() {
             ))}
           </div>
         </div>
+      </RevealSection>
+
+      {/* How Renting Works: Viewing to Keys */}
+      <RevealSection className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
+              How Renting Works
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              View first, then apply directly — payment is made by bank transfer only after your
+              lease agreement is signed.
+            </p>
+          </div>
+          <Button asChild variant="outlineGold">
+            <Link to="/contact">
+              Book a Viewing
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+
+        <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {RENTAL_PROCESS_STEPS.map((item) => (
+            <li
+              key={item.step}
+              className="flex flex-col rounded-xl border border-border bg-card p-5"
+            >
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-charcoal font-serif text-sm font-semibold text-gold">
+                0{item.step}
+              </span>
+              <h3 className="mt-4 font-serif text-lg font-semibold text-charcoal">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                {item.description}
+              </p>
+            </li>
+          ))}
+        </ol>
       </RevealSection>
 
       {/* Closing Call-to-Action Band */}

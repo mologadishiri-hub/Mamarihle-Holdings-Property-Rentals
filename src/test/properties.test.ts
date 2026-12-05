@@ -4,9 +4,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   PROPERTY_LOCATIONS,
+  RENTAL_PROCESS_STEPS,
   ROOM_LISTINGS,
   getRoomsByLocation,
 } from "@/data/properties";
+import { validateViewingAppointment } from "@/lib/viewings.validation";
 import { routeTree } from "@/routeTree.gen";
 
 describe("Mamarihle Holdings catalogue and routing rules", () => {
@@ -80,5 +82,57 @@ describe("Mamarihle Holdings catalogue and routing rules", () => {
       const matches = router.matchRoutes(path);
       expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     }
+  });
+
+  it("defines the 5-step viewing-to-keys rental process in order", () => {
+    expect(RENTAL_PROCESS_STEPS).toHaveLength(5);
+    expect(RENTAL_PROCESS_STEPS.map((s) => s.step)).toEqual([1, 2, 3, 4, 5]);
+    expect(RENTAL_PROCESS_STEPS[0]?.title.toLowerCase()).toContain("viewing");
+    expect(RENTAL_PROCESS_STEPS[1]?.title.toLowerCase()).toContain("id");
+    expect(RENTAL_PROCESS_STEPS[2]?.title.toLowerCase()).toContain("lease");
+    expect(RENTAL_PROCESS_STEPS[3]?.title.toLowerCase()).toContain("bank");
+    expect(RENTAL_PROCESS_STEPS[4]?.title.toLowerCase()).toContain("keys");
+  });
+
+  it("validates viewing appointment bookings and rejects past dates or invalid fields", () => {
+    const valid = validateViewingAppointment(
+      {
+        fullName: "Thabo Mokoena",
+        phone: "083 441 8192",
+        email: "thabo@example.com",
+        locationSlug: "mhluzi",
+        occupancy: "Single individual",
+        preferredDate: "2026-12-10",
+        preferredTime: "Morning (08:00 – 12:00)",
+      },
+      "2026-12-05",
+    );
+    expect(valid.ok).toBe(true);
+
+    const pastDate = validateViewingAppointment(
+      {
+        fullName: "Thabo Mokoena",
+        phone: "083 441 8192",
+        locationSlug: "white-city",
+        occupancy: "Couple",
+        preferredDate: "2026-12-01",
+        preferredTime: "Afternoon (12:00 – 16:00)",
+      },
+      "2026-12-05",
+    );
+    expect(pastDate.ok).toBe(false);
+
+    const badLocation = validateViewingAppointment(
+      {
+        fullName: "Thabo Mokoena",
+        phone: "083 441 8192",
+        locationSlug: "unknown-area",
+        occupancy: "Single individual",
+        preferredDate: "2026-12-10",
+        preferredTime: "Flexible",
+      },
+      "2026-12-05",
+    );
+    expect(badLocation.ok).toBe(false);
   });
 });

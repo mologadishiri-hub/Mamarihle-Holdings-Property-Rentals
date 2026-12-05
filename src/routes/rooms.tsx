@@ -58,6 +58,11 @@ function RoomsPage() {
     return true;
   });
 
+  const selectedLocationName =
+    selectedLocation === "all"
+      ? null
+      : PROPERTY_LOCATIONS.find((l) => l.slug === selectedLocation)?.name ?? null;
+
   return (
     <>
       <section className="relative overflow-hidden bg-charcoal text-ivory">
@@ -70,8 +75,8 @@ function RoomsPage() {
             Residential Accommodation Listings
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80">
-            Browse rooms by location and review each room's specific facilities, suitable occupancy,
-            and monthly rental in South African Rand (R).
+            Three locations — White City, Vusimuzi, and Mhluzi — with different rooms to
+            accommodate everyone's affordability (R700 – R2,500 / month).
           </p>
         </div>
       </section>
@@ -100,10 +105,9 @@ function RoomsPage() {
                   : "border border-border bg-card text-charcoal hover:border-gold",
               )}
             >
-              All Locations ({ROOM_LISTINGS.length})
+              All {PROPERTY_LOCATIONS.length} Locations
             </button>
             {PROPERTY_LOCATIONS.map((loc) => {
-              const count = ROOM_LISTINGS.filter((r) => r.locationSlug === loc.slug).length;
               const active = selectedLocation === loc.slug;
               return (
                 <button
@@ -117,7 +121,7 @@ function RoomsPage() {
                       : "border border-border bg-card text-charcoal hover:border-gold",
                   )}
                 >
-                  {loc.name} ({count})
+                  {loc.name}
                 </button>
               );
             })}
@@ -134,9 +138,17 @@ function RoomsPage() {
           </label>
         </div>
 
+        <p className="mt-5 text-xs font-medium text-muted-foreground">
+          Showing {filteredRooms.length} room {filteredRooms.length === 1 ? "option" : "options"}{" "}
+          {selectedLocationName
+            ? `in ${selectedLocationName}`
+            : `across our ${PROPERTY_LOCATIONS.length} locations (White City, Vusimuzi, and Mhluzi)`}
+          .
+        </p>
+
         {/* Room Grid */}
         {filteredRooms.length > 0 ? (
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredRooms.map((room) => (
               <RoomCard key={room.id} room={room} />
             ))}

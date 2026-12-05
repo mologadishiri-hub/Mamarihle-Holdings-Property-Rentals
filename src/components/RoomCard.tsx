@@ -69,7 +69,7 @@ export function RoomCard({ room }: RoomCardProps) {
               to="/contact"
               search={{ location: room.locationSlug, room: room.title }}
             >
-              {isAvailable ? "Enquire About This Room" : "Register Interest"}
+              {isAvailable ? "Book a Viewing" : "Register Interest"}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>

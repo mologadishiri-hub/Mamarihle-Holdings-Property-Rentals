@@ -44,6 +44,46 @@ export interface BusinessContactConfig {
   officeHours: string;
 }
 
+export interface RentalProcessStep {
+  step: number;
+  title: string;
+  description: string;
+}
+
+/** Mamarihle Holdings 5-step process from viewing to key handover (no online card payments). */
+export const RENTAL_PROCESS_STEPS: RentalProcessStep[] = [
+  {
+    step: 1,
+    title: "Book a Room Viewing",
+    description:
+      "Request a viewing appointment for your preferred location. The exact street address is shared privately once your viewing is confirmed.",
+  },
+  {
+    step: 2,
+    title: "Send a Copy of Your ID",
+    description:
+      "Once you have viewed the room and confirmed you are interested, send a copy of your ID to Mamarihle Holdings.",
+  },
+  {
+    step: 3,
+    title: "Receive & Sign Lease Agreement",
+    description:
+      "We draft your rental lease agreement and send it to you. Review, sign, and send the signed lease back to us.",
+  },
+  {
+    step: 4,
+    title: "Pay via Bank Transfer",
+    description:
+      "Once we receive your signed lease agreement, we share our bank details so you can make payment directly.",
+  },
+  {
+    step: 5,
+    title: "Receive Your Keys",
+    description:
+      "Once payment is confirmed, your keys are handed over and you are ready to move into your new home.",
+  },
+];
+
 /** Official Mamarihle Holdings contact details. */
 export const BUSINESS_CONTACT: BusinessContactConfig = {
   phoneDisplay: "+27 83 441 8192",
