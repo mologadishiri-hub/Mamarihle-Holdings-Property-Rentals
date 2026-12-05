@@ -32,7 +32,7 @@ const COMMITMENTS = [
     icon: Home,
     title: "Accessible Monthly Pricing",
     description:
-      "Accommodation options ranging approximately from R700 to R2,500 per month depending on room type, facilities, and location.",
+      "Monthly rentals from R700 to R2,500, with a clear price band published for every location and the facilities listed for each room.",
   },
   {
     icon: ShieldCheck,

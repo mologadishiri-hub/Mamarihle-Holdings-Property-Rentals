@@ -46,7 +46,9 @@ export function RoomCard({ room }: RoomCardProps) {
 
         <div className="mt-4 border-t border-border/80 pt-4">
           <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
-            Room Facilities
+            {room.facilitiesConfirmed
+              ? "Room Facilities (Confirmed)"
+              : "Room Facilities (Indicative)"}
           </p>
           <ul className="mt-2 space-y-1.5">
             {room.facilities.map((facility) => (

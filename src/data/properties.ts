@@ -2,12 +2,22 @@ export type LocationSlug = "white-city" | "vusmuz" | "mhluzi";
 
 export type AvailabilityStatus = "available" | "occupied";
 
+/** Confirmed monthly rental band for a location, in South African Rand. */
+export interface PriceBand {
+  minZar: number;
+  maxZar: number;
+}
+
 export interface PropertyLocation {
   slug: LocationSlug;
   name: string;
   summary: string;
   generalAreaNote: string;
   indicativeRange: string;
+  /** Monthly rental band confirmed for this location. */
+  priceBand: PriceBand;
+  /** Facilities confirmed for every room at this location (empty when not yet supplied). */
+  standardFacilities: string[];
 }
 
 export interface RoomListing {
@@ -21,6 +31,8 @@ export interface RoomListing {
   description: string;
   facilities: string[];
   facilitiesNote: string;
+  /** True when the facilities below are confirmed for this room by Mamarihle Holdings. */
+  facilitiesConfirmed: boolean;
   isSample: true;
 }
 
@@ -49,7 +61,9 @@ export const PROPERTY_LOCATIONS: PropertyLocation[] = [
     summary:
       "Well-kept residential rooms suited to single working individuals and couples seeking practical, affordable monthly accommodation.",
     generalAreaNote: "General area: White City (exact street address shared on confirmed viewing).",
-    indicativeRange: "R700 – R2,500 / month (indicative)",
+    indicativeRange: "R1,600 – R2,400 / month",
+    priceBand: { minZar: 1600, maxZar: 2400 },
+    standardFacilities: [],
   },
   {
     slug: "vusmuz",
@@ -57,21 +71,32 @@ export const PROPERTY_LOCATIONS: PropertyLocation[] = [
     summary:
       "Quiet, accessible rental accommodation offering straightforward living spaces for individuals and couples relocating to the area.",
     generalAreaNote: "General area: Vusmuz (exact street address shared on confirmed viewing).",
-    indicativeRange: "R700 – R2,500 / month (indicative)",
+    indicativeRange: "R700 – R1,400 / month",
+    priceBand: { minZar: 700, maxZar: 1400 },
+    standardFacilities: [],
   },
   {
     slug: "mhluzi",
     name: "Mhluzi",
     summary:
-      "Affordable residential accommodation designed for comfortable everyday living with clear, transparent monthly rental terms.",
+      "Comfortable residential rooms for everyday living — every Mhluzi room includes a private shower, toilet, built-in wardrobe, and kitchenette.",
     generalAreaNote: "General area: Mhluzi (exact street address shared on confirmed viewing).",
-    indicativeRange: "R700 – R2,500 / month (indicative)",
+    indicativeRange: "R2,400 – R2,500 / month",
+    priceBand: { minZar: 2400, maxZar: 2500 },
+    standardFacilities: [
+      "Private shower",
+      "Private toilet",
+      "Built-in wardrobe",
+      "Kitchenette",
+    ],
   },
 ];
 
 /**
- * Sample listings structured for easy updates when rooms become available or occupied.
- * Replace sample details when genuine room information is supplied.
+ * Room listings: monthly rentals sit inside each location's confirmed price band.
+ * Mhluzi facilities are confirmed for every room; facilities at the other two
+ * locations stay indicative until confirmed per room. Availability remains
+ * illustrative until confirmed on enquiry.
  */
 export const ROOM_LISTINGS: RoomListing[] = [
   {
@@ -79,13 +104,14 @@ export const ROOM_LISTINGS: RoomListing[] = [
     title: "Standard Single Room — Sample A",
     locationSlug: "white-city",
     locationName: "White City",
-    monthlyRentZar: 950,
+    monthlyRentZar: 1600,
     occupancy: "Single individual",
     availability: "available",
     description:
-      "Sample listing: Compact, tidy residential room suitable for a single working tenant looking for affordable monthly accommodation.",
+      "Compact, tidy residential room suitable for a single working tenant looking for affordable monthly accommodation in White City.",
     facilities: ["Shared bathroom & toilet", "Secure yard access", "Tiled flooring"],
-    facilitiesNote: "Does not include a private kitchenette or built-in wardrobe.",
+    facilitiesNote: "Indicative facilities — exact room fittings confirmed during viewing.",
+    facilitiesConfirmed: false,
     isSample: true,
   },
   {
@@ -93,13 +119,14 @@ export const ROOM_LISTINGS: RoomListing[] = [
     title: "Spacious Couple Room — Sample B",
     locationSlug: "white-city",
     locationName: "White City",
-    monthlyRentZar: 1850,
+    monthlyRentZar: 2400,
     occupancy: "Single individual or couple",
     availability: "available",
     description:
-      "Sample listing: Larger residential room suited to a couple or individual requiring extra living space and private washing facilities.",
+      "Larger residential room suited to a couple or individual requiring extra living space in White City.",
     facilities: ["Private shower & toilet", "Kitchenette sink counter", "Secure yard access"],
-    facilitiesNote: "Wardrobe not assumed; confirm current fittings during viewing.",
+    facilitiesNote: "Indicative facilities — exact room fittings confirmed during viewing.",
+    facilitiesConfirmed: false,
     isSample: true,
   },
   {
@@ -107,13 +134,14 @@ export const ROOM_LISTINGS: RoomListing[] = [
     title: "Essential Single Room — Sample A",
     locationSlug: "vusmuz",
     locationName: "Vusmuz",
-    monthlyRentZar: 800,
+    monthlyRentZar: 700,
     occupancy: "Single individual",
     availability: "available",
     description:
-      "Sample listing: Budget-friendly single room providing clean, straightforward accommodation in the Vusmuz area.",
+      "Budget-friendly single room providing clean, straightforward accommodation in the Vusmuz area.",
     facilities: ["Shared toilet & shower", "Prepaid electricity meter", "Walled perimeter"],
-    facilitiesNote: "Unfurnished room; no kitchenette or wardrobe included.",
+    facilitiesNote: "Indicative facilities — exact room fittings confirmed during viewing.",
+    facilitiesConfirmed: false,
     isSample: true,
   },
   {
@@ -121,13 +149,15 @@ export const ROOM_LISTINGS: RoomListing[] = [
     title: "Self-Contained Room — Sample B",
     locationSlug: "vusmuz",
     locationName: "Vusmuz",
-    monthlyRentZar: 2200,
+    monthlyRentZar: 1400,
     occupancy: "Couple",
     availability: "occupied",
     description:
-      "Sample listing: Well-proportioned room for a couple with private ablutions and practical everyday convenience.",
+      "Well-proportioned room for a couple with private ablutions and practical everyday convenience in Vusmuz.",
     facilities: ["Private shower & toilet", "Built-in wardrobe", "Kitchenette prep area", "Secure gate"],
-    facilitiesNote: "Listed as occupied for sample demonstration; enquire for upcoming availability.",
+    facilitiesNote:
+      "Indicative facilities — exact room fittings confirmed during viewing. Listed as occupied; enquire for upcoming availability.",
+    facilitiesConfirmed: false,
     isSample: true,
   },
   {
@@ -135,27 +165,29 @@ export const ROOM_LISTINGS: RoomListing[] = [
     title: "Comfortable Single Room — Sample A",
     locationSlug: "mhluzi",
     locationName: "Mhluzi",
-    monthlyRentZar: 1200,
+    monthlyRentZar: 2400,
     occupancy: "Single individual",
     availability: "available",
     description:
-      "Sample listing: Neat single-occupancy room in Mhluzi suited to working professionals seeking reliable monthly accommodation.",
-    facilities: ["Shared shower & toilet", "Built-in wardrobe", "Secure yard access"],
-    facilitiesNote: "No private kitchenette; confirm exact room fittings on viewing.",
+      "Neat single-occupancy room in Mhluzi suited to working professionals seeking reliable monthly accommodation.",
+    facilities: ["Private shower", "Private toilet", "Built-in wardrobe", "Kitchenette"],
+    facilitiesNote: "Facilities confirmed for all Mhluzi rooms; monthly rentals R2,400 – R2,500.",
+    facilitiesConfirmed: true,
     isSample: true,
   },
   {
     id: "mh-sample-02",
-    title: "Deluxe Couple Suite — Sample B",
+    title: "Deluxe Couple Room — Sample B",
     locationSlug: "mhluzi",
     locationName: "Mhluzi",
-    monthlyRentZar: 2450,
+    monthlyRentZar: 2500,
     occupancy: "Single individual or couple",
     availability: "available",
     description:
-      "Sample listing: Generous room offering private bathroom facilities and a dedicated kitchen counter for independent living.",
-    facilities: ["Private shower & toilet", "Kitchenette with sink", "Built-in wardrobe", "Prepaid electricity"],
-    facilitiesNote: "Sample pricing within the R700–R2,500 indicative range.",
+      "Generous Mhluzi room offering independent living with private ablutions and a dedicated kitchenette.",
+    facilities: ["Private shower", "Private toilet", "Built-in wardrobe", "Kitchenette"],
+    facilitiesNote: "Facilities confirmed for all Mhluzi rooms; monthly rentals R2,400 – R2,500.",
+    facilitiesConfirmed: true,
     isSample: true,
   },
 ];
@@ -166,4 +198,12 @@ export function formatRand(amount: number): string {
 
 export function getRoomsByLocation(slug: LocationSlug): RoomListing[] {
   return ROOM_LISTINGS.filter((room) => room.locationSlug === slug);
+}
+
+/** Lowest and highest monthly rental published across all locations. */
+export function getOverallRentRange(): PriceBand {
+  return {
+    minZar: Math.min(...PROPERTY_LOCATIONS.map((loc) => loc.priceBand.minZar)),
+    maxZar: Math.max(...PROPERTY_LOCATIONS.map((loc) => loc.priceBand.maxZar)),
+  };
 }

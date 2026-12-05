@@ -160,7 +160,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 ))}
               </ul>
               <p className="mt-4 text-xs text-taupe/80">
-                Indicative rental range: R700 – R2,500 per month.
+                Monthly rentals: R700 – R2,500 across White City, Vusmuz, and Mhluzi.
               </p>
             </div>
           </div>

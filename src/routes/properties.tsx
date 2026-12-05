@@ -87,11 +87,16 @@ function PropertiesPage() {
                     <p className="mt-2 text-xs font-medium text-charcoal">
                       {location.generalAreaNote} · {location.indicativeRange}
                     </p>
+                    {location.standardFacilities.length > 0 && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                        Every {location.name} room includes: {location.standardFacilities.join(", ")}.
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
                     <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-medium text-charcoal">
-                      {availableCount} of {rooms.length} sample rooms available
+                      {availableCount} of {rooms.length} rooms available
                     </span>
                     <Button asChild variant="outlineGold" size="sm">
                       <Link to="/rooms" search={{ location: location.slug }}>

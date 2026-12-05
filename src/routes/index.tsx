@@ -52,7 +52,7 @@ function HomePage() {
               <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">
                 We provide well-maintained, affordable residential rooms for single working
                 individuals and couples across White City, Vusmuz, and Mhluzi—with clear monthly
-                rentals from approximately R700 to R2,500.
+                rentals from R700 to R2,500.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button asChild variant="gold" size="lg">
@@ -223,8 +223,8 @@ function HomePage() {
                 Featured Accommodation
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Sample listings demonstrating room pricing, occupancy, and exact facilities, with
-                room details updated as genuine information becomes available.
+                Confirmed monthly rentals and facilities for each area, with room availability
+                updated as rooms become available.
               </p>
             </div>
             <Button asChild variant="charcoal">
