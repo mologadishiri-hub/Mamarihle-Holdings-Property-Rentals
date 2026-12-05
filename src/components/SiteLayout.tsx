@@ -168,7 +168,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="mh-gold-rule mt-10" />
           <div className="mt-6 flex flex-col items-start justify-between gap-2 text-xs text-taupe sm:flex-row sm:items-center">
             <p>© {new Date().getFullYear()} Mamarihle Holdings – Property Rentals.</p>
-            <p>Sample listings shown where genuine photos or final details are pending.</p>
+            <p>Sample listings shown where final room details are pending.</p>
           </div>
         </div>
       </footer>

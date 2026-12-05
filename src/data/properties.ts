@@ -2,14 +2,6 @@ export type LocationSlug = "white-city" | "vusmuz" | "mhluzi";
 
 export type AvailabilityStatus = "available" | "occupied";
 
-export interface GallerySlide {
-  id: string;
-  caption: string;
-  viewLabel: string;
-  /** Provide a genuine property photo URL when ready; leave undefined to show a labelled placeholder. */
-  imageUrl?: string;
-}
-
 export interface PropertyLocation {
   slug: LocationSlug;
   name: string;
@@ -29,7 +21,6 @@ export interface RoomListing {
   description: string;
   facilities: string[];
   facilitiesNote: string;
-  gallery: GallerySlide[];
   isSample: true;
 }
 
@@ -80,7 +71,7 @@ export const PROPERTY_LOCATIONS: PropertyLocation[] = [
 
 /**
  * Sample listings structured for easy updates when rooms become available or occupied.
- * Replace sample details and attach genuine photographs when supplied.
+ * Replace sample details when genuine room information is supplied.
  */
 export const ROOM_LISTINGS: RoomListing[] = [
   {
@@ -95,11 +86,6 @@ export const ROOM_LISTINGS: RoomListing[] = [
       "Sample listing: Compact, tidy residential room suitable for a single working tenant looking for affordable monthly accommodation.",
     facilities: ["Shared bathroom & toilet", "Secure yard access", "Tiled flooring"],
     facilitiesNote: "Does not include a private kitchenette or built-in wardrobe.",
-    gallery: [
-      { id: "wc1-1", viewLabel: "Main Room", caption: "Photograph pending — genuine room photo to be added" },
-      { id: "wc1-2", viewLabel: "Interior Detail", caption: "Photograph pending — genuine interior photo to be added" },
-      { id: "wc1-3", viewLabel: "Yard & Entrance", caption: "Photograph pending — genuine exterior photo to be added" },
-    ],
     isSample: true,
   },
   {
@@ -114,11 +100,6 @@ export const ROOM_LISTINGS: RoomListing[] = [
       "Sample listing: Larger residential room suited to a couple or individual requiring extra living space and private washing facilities.",
     facilities: ["Private shower & toilet", "Kitchenette sink counter", "Secure yard access"],
     facilitiesNote: "Wardrobe not assumed; confirm current fittings during viewing.",
-    gallery: [
-      { id: "wc2-1", viewLabel: "Living Area", caption: "Photograph pending — genuine room photo to be added" },
-      { id: "wc2-2", viewLabel: "Washroom", caption: "Photograph pending — genuine bathroom photo to be added" },
-      { id: "wc2-3", viewLabel: "Exterior View", caption: "Photograph pending — genuine property photo to be added" },
-    ],
     isSample: true,
   },
   {
@@ -133,11 +114,6 @@ export const ROOM_LISTINGS: RoomListing[] = [
       "Sample listing: Budget-friendly single room providing clean, straightforward accommodation in the Vusmuz area.",
     facilities: ["Shared toilet & shower", "Prepaid electricity meter", "Walled perimeter"],
     facilitiesNote: "Unfurnished room; no kitchenette or wardrobe included.",
-    gallery: [
-      { id: "vm1-1", viewLabel: "Main Room", caption: "Photograph pending — genuine room photo to be added" },
-      { id: "vm1-2", viewLabel: "Shared Facilities", caption: "Photograph pending — genuine facility photo to be added" },
-      { id: "vm1-3", viewLabel: "Property Yard", caption: "Photograph pending — genuine yard photo to be added" },
-    ],
     isSample: true,
   },
   {
@@ -152,11 +128,6 @@ export const ROOM_LISTINGS: RoomListing[] = [
       "Sample listing: Well-proportioned room for a couple with private ablutions and practical everyday convenience.",
     facilities: ["Private shower & toilet", "Built-in wardrobe", "Kitchenette prep area", "Secure gate"],
     facilitiesNote: "Listed as occupied for sample demonstration; enquire for upcoming availability.",
-    gallery: [
-      { id: "vm2-1", viewLabel: "Main Room", caption: "Photograph pending — genuine room photo to be added" },
-      { id: "vm2-2", viewLabel: "Prep Area", caption: "Photograph pending — genuine kitchenette photo to be added" },
-      { id: "vm2-3", viewLabel: "Entrance", caption: "Photograph pending — genuine entrance photo to be added" },
-    ],
     isSample: true,
   },
   {
@@ -171,11 +142,6 @@ export const ROOM_LISTINGS: RoomListing[] = [
       "Sample listing: Neat single-occupancy room in Mhluzi suited to working professionals seeking reliable monthly accommodation.",
     facilities: ["Shared shower & toilet", "Built-in wardrobe", "Secure yard access"],
     facilitiesNote: "No private kitchenette; confirm exact room fittings on viewing.",
-    gallery: [
-      { id: "mh1-1", viewLabel: "Main Room", caption: "Photograph pending — genuine room photo to be added" },
-      { id: "mh1-2", viewLabel: "Storage Detail", caption: "Photograph pending — genuine interior photo to be added" },
-      { id: "mh1-3", viewLabel: "Property Exterior", caption: "Photograph pending — genuine exterior photo to be added" },
-    ],
     isSample: true,
   },
   {
@@ -190,11 +156,6 @@ export const ROOM_LISTINGS: RoomListing[] = [
       "Sample listing: Generous room offering private bathroom facilities and a dedicated kitchen counter for independent living.",
     facilities: ["Private shower & toilet", "Kitchenette with sink", "Built-in wardrobe", "Prepaid electricity"],
     facilitiesNote: "Sample pricing within the R700–R2,500 indicative range.",
-    gallery: [
-      { id: "mh2-1", viewLabel: "Main Suite", caption: "Photograph pending — genuine room photo to be added" },
-      { id: "mh2-2", viewLabel: "Kitchenette", caption: "Photograph pending — genuine kitchenette photo to be added" },
-      { id: "mh2-3", viewLabel: "Private Bathroom", caption: "Photograph pending — genuine bathroom photo to be added" },
-    ],
     isSample: true,
   },
 ];

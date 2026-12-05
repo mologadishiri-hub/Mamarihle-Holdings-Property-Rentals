@@ -223,8 +223,8 @@ function HomePage() {
                 Featured Accommodation
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Sample listings demonstrating room pricing, occupancy, and exact facilities. Genuine
-                property photographs will replace the placeholders once supplied.
+                Sample listings demonstrating room pricing, occupancy, and exact facilities, with
+                room details updated as genuine information becomes available.
               </p>
             </div>
             <Button asChild variant="charcoal">

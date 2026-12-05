@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, MapPin, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { RoomGallery } from "@/components/RoomGallery";
 import { formatRand, type RoomListing } from "@/data/properties";
 import { cn } from "@/lib/utils";
 
@@ -14,24 +13,19 @@ export function RoomCard({ room }: RoomCardProps) {
 
   return (
     <article className="mh-card-hover flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card">
-      <div className="relative">
-        <RoomGallery slides={room.gallery} roomTitle={room.title} />
-        <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <span
-            className={cn(
-              "rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase",
-              isAvailable
-                ? "bg-gold text-charcoal-deep"
-                : "border border-taupe/40 bg-charcoal-deep/90 text-ivory",
-            )}
-          >
-            {isAvailable ? "Available (Sample)" : "Occupied (Sample)"}
-          </span>
-        </div>
-      </div>
-
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <span
+          className={cn(
+            "inline-flex w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase",
+            isAvailable
+              ? "bg-gold text-charcoal-deep"
+              : "border border-taupe/40 bg-charcoal-deep text-ivory",
+          )}
+        >
+          {isAvailable ? "Available (Sample)" : "Occupied (Sample)"}
+        </span>
+
+        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
           <span className="inline-flex items-center gap-1 text-xs font-medium tracking-wider text-muted-foreground uppercase">
             <MapPin className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
             {room.locationName}

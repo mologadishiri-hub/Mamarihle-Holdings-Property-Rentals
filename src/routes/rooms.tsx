@@ -80,10 +80,9 @@ function RoomsPage() {
         <div className="flex items-start gap-3 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3.5 text-xs leading-relaxed text-charcoal sm:text-sm">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
           <p>
-            <strong>Sample Listings Notice:</strong> Prices, availability, and temporary photo
-            placeholders shown below are sample entries within the R700–R2,500/month indicative
-            range. Genuine property photographs and verified room details will be updated directly
-            as rooms become available.
+            <strong>Sample Listings Notice:</strong> Prices and availability shown below are sample
+            entries within the R700–R2,500/month indicative range. Verified room details and
+            availability will be updated directly as rooms become available.
           </p>
         </div>
 
