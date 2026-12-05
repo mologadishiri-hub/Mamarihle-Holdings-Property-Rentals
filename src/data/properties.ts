@@ -49,7 +49,7 @@ export const BUSINESS_CONTACT: BusinessContactConfig = {
   phoneDisplay: "+27 83 441 8192",
   altPhoneDisplay: "+27 83 761 4882",
   whatsappNumber: "27834418192",
-  email: "ngwwan.matabane@gmail.com",
+  email: "ngwana.matabane@gmail.com",
   officeHours: "Enquiries welcome daily via phone, WhatsApp, or email",
 };
 
