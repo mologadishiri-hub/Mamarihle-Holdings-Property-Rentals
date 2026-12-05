@@ -10,10 +10,10 @@ import {
 import { routeTree } from "@/routeTree.gen";
 
 describe("Mamarihle Holdings catalogue and routing rules", () => {
-  it("includes White City, Vusmuz, and Mhluzi as separate locations", () => {
+  it("includes White City, Vusimuzi, and Mhluzi as separate locations", () => {
     expect(PROPERTY_LOCATIONS.map((l) => l.name)).toEqual([
       "White City",
-      "Vusmuz",
+      "Vusimuzi",
       "Mhluzi",
     ]);
     for (const loc of PROPERTY_LOCATIONS) {
@@ -29,7 +29,7 @@ describe("Mamarihle Holdings catalogue and routing rules", () => {
 
     expect(bands).toEqual({
       "white-city": [1600, 2400],
-      vusmuz: [700, 1400],
+      vusimuzi: [700, 1400],
       mhluzi: [2400, 2500],
     });
   });

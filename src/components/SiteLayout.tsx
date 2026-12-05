@@ -127,7 +127,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </p>
               <p className="mt-2 max-w-xs text-xs leading-relaxed text-taupe">
                 Providing accessible residential accommodation for single individuals and couples
-                across White City, Vusmuz, and Mhluzi.
+                across White City, Vusimuzi, and Mhluzi.
               </p>
             </div>
 
@@ -160,7 +160,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 ))}
               </ul>
               <p className="mt-4 text-xs text-taupe/80">
-                Monthly rentals: R700 – R2,500 across White City, Vusmuz, and Mhluzi.
+                Monthly rentals: R700 – R2,500 across White City, Vusimuzi, and Mhluzi.
               </p>
             </div>
           </div>

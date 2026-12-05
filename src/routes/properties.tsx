@@ -13,13 +13,13 @@ export const Route = createFileRoute("/properties")({
       {
         name: "description",
         content:
-          "Explore Mamarihle Holdings residential rental properties in White City, Vusmuz, and Mhluzi.",
+          "Explore Mamarihle Holdings residential rental properties in White City, Vusimuzi, and Mhluzi.",
       },
       { property: "og:title", content: "Our Properties | Mamarihle Holdings" },
       {
         property: "og:description",
         content:
-          "Browse our three residential rental locations separately: White City, Vusmuz, and Mhluzi.",
+          "Browse our three residential rental locations separately: White City, Vusimuzi, and Mhluzi.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

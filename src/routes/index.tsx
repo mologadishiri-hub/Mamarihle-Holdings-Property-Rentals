@@ -14,13 +14,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Affordable residential rental accommodation for single individuals and couples across White City, Vusmuz, and Mhluzi.",
+          "Affordable residential rental accommodation for single individuals and couples across White City, Vusimuzi, and Mhluzi.",
       },
       { property: "og:title", content: "Mamarihle Holdings | Property Rentals" },
       {
         property: "og:description",
         content:
-          "Affordable Accommodation. A Place to Call Home. Browse accommodation in White City, Vusmuz, and Mhluzi.",
+          "Affordable Accommodation. A Place to Call Home. Browse accommodation in White City, Vusimuzi, and Mhluzi.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -51,7 +51,7 @@ function HomePage() {
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">
                 We provide well-maintained, affordable residential rooms for single working
-                individuals and couples across White City, Vusmuz, and Mhluzi—with clear monthly
+                individuals and couples across White City, Vusimuzi, and Mhluzi—with clear monthly
                 rentals from R700 to R2,500.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -152,7 +152,7 @@ function HomePage() {
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                 Tailored for single working individuals, couples, and residents relocating to White
-                City, Vusmuz, or Mhluzi.
+                City, Vusimuzi, or Mhluzi.
               </p>
             </div>
             <p className="mt-6 border-t border-border pt-4 text-xs font-medium text-charcoal">
@@ -160,10 +160,10 @@ function HomePage() {
             </p>
           </div>
 
-          {/* Bento Tile 3: Vusmuz */}
+          {/* Bento Tile 3: Vusimuzi */}
           <Link
             to="/rooms"
-            search={{ location: "vusmuz" }}
+            search={{ location: "vusimuzi" }}
             className="mh-bento-tile group flex flex-col justify-between rounded-2xl border border-border bg-card p-7 md:col-span-3"
           >
             <div>

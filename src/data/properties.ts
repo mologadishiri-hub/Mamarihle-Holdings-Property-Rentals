@@ -1,4 +1,4 @@
-export type LocationSlug = "white-city" | "vusmuz" | "mhluzi";
+export type LocationSlug = "white-city" | "vusimuzi" | "mhluzi";
 
 export type AvailabilityStatus = "available" | "occupied";
 
@@ -66,11 +66,11 @@ export const PROPERTY_LOCATIONS: PropertyLocation[] = [
     standardFacilities: [],
   },
   {
-    slug: "vusmuz",
-    name: "Vusmuz",
+    slug: "vusimuzi",
+    name: "Vusimuzi",
     summary:
       "Quiet, accessible rental accommodation offering straightforward living spaces for individuals and couples relocating to the area.",
-    generalAreaNote: "General area: Vusmuz (exact street address shared on confirmed viewing).",
+    generalAreaNote: "General area: Vusimuzi (exact street address shared on confirmed viewing).",
     indicativeRange: "R700 – R1,400 / month",
     priceBand: { minZar: 700, maxZar: 1400 },
     standardFacilities: [],
@@ -132,13 +132,13 @@ export const ROOM_LISTINGS: RoomListing[] = [
   {
     id: "vm-sample-01",
     title: "Essential Single Room — Sample A",
-    locationSlug: "vusmuz",
-    locationName: "Vusmuz",
+    locationSlug: "vusimuzi",
+    locationName: "Vusimuzi",
     monthlyRentZar: 700,
     occupancy: "Single individual",
     availability: "available",
     description:
-      "Budget-friendly single room providing clean, straightforward accommodation in the Vusmuz area.",
+      "Budget-friendly single room providing clean, straightforward accommodation in the Vusimuzi area.",
     facilities: ["Shared toilet & shower", "Prepaid electricity meter", "Walled perimeter"],
     facilitiesNote: "Indicative facilities — exact room fittings confirmed during viewing.",
     facilitiesConfirmed: false,
@@ -147,13 +147,13 @@ export const ROOM_LISTINGS: RoomListing[] = [
   {
     id: "vm-sample-02",
     title: "Self-Contained Room — Sample B",
-    locationSlug: "vusmuz",
-    locationName: "Vusmuz",
+    locationSlug: "vusimuzi",
+    locationName: "Vusimuzi",
     monthlyRentZar: 1400,
     occupancy: "Couple",
     availability: "occupied",
     description:
-      "Well-proportioned room for a couple with private ablutions and practical everyday convenience in Vusmuz.",
+      "Well-proportioned room for a couple with private ablutions and practical everyday convenience in Vusimuzi.",
     facilities: ["Private shower & toilet", "Built-in wardrobe", "Kitchenette prep area", "Secure gate"],
     facilitiesNote:
       "Indicative facilities — exact room fittings confirmed during viewing. Listed as occupied; enquire for upcoming availability.",

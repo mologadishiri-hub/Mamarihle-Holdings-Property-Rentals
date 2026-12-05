@@ -11,7 +11,7 @@ import {
   type LocationSlug,
 } from "@/data/properties";
 
-const VALID_LOCATIONS: LocationSlug[] = ["white-city", "vusmuz", "mhluzi"];
+const VALID_LOCATIONS: LocationSlug[] = ["white-city", "vusimuzi", "mhluzi"];
 
 function isLocationSlug(value: unknown): value is LocationSlug {
   return typeof value === "string" && VALID_LOCATIONS.includes(value as LocationSlug);
@@ -36,13 +36,13 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Enquire about residential accommodation in White City, Vusmuz, or Mhluzi with Mamarihle Holdings.",
+          "Enquire about residential accommodation in White City, Vusimuzi, or Mhluzi with Mamarihle Holdings.",
       },
       { property: "og:title", content: "Contact & Enquiries | Mamarihle Holdings" },
       {
         property: "og:description",
         content:
-          "Send a rental enquiry or request viewing details for White City, Vusmuz, and Mhluzi.",
+          "Send a rental enquiry or request viewing details for White City, Vusimuzi, and Mhluzi.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -98,7 +98,7 @@ function ContactPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80">
             Complete the form below to ask about room availability, facilities, or viewing
-            arrangements across White City, Vusmuz, and Mhluzi.
+            arrangements across White City, Vusimuzi, and Mhluzi.
           </p>
         </div>
       </section>

@@ -84,14 +84,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Affordable residential accommodation for single individuals and couples across White City, Vusmuz, and Mhluzi.",
+          "Affordable residential accommodation for single individuals and couples across White City, Vusimuzi, and Mhluzi.",
       },
       { name: "author", content: "Mamarihle Holdings" },
       { property: "og:title", content: "Mamarihle Holdings | Property Rentals" },
       {
         property: "og:description",
         content:
-          "Affordable Accommodation. A Place to Call Home. Residential rentals in White City, Vusmuz, and Mhluzi.",
+          "Affordable Accommodation. A Place to Call Home. Residential rentals in White City, Vusimuzi, and Mhluzi.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Learn about Mamarihle Holdings, our mission, vision, and commitment to affordable residential accommodation in White City, Vusmuz, and Mhluzi.",
+          "Learn about Mamarihle Holdings, our mission, vision, and commitment to affordable residential accommodation in White City, Vusimuzi, and Mhluzi.",
       },
       { property: "og:title", content: "About Us | Mamarihle Holdings" },
       {
@@ -50,7 +50,7 @@ const COMMITMENTS = [
     icon: Compass,
     title: "Built to Grow with Our Community",
     description:
-      "Currently serving White City, Vusmuz, and Mhluzi, with room to welcome additional properties and areas over time.",
+      "Currently serving White City, Vusimuzi, and Mhluzi, with room to welcome additional properties and areas over time.",
   },
 ];
 
@@ -66,7 +66,7 @@ function AboutPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory/80">
             Mamarihle Holdings provides practical, well-kept residential accommodation for single
-            individuals, couples, and residents relocating to White City, Vusmuz, and Mhluzi.
+            individuals, couples, and residents relocating to White City, Vusimuzi, and Mhluzi.
           </p>
         </div>
       </section>
@@ -100,7 +100,7 @@ function AboutPage() {
             />
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
               Serving tenants across <strong className="text-charcoal">White City</strong>,{" "}
-              <strong className="text-charcoal">Vusmuz</strong>, and{" "}
+              <strong className="text-charcoal">Vusimuzi</strong>, and{" "}
               <strong className="text-charcoal">Mhluzi</strong>.
             </p>
           </div>

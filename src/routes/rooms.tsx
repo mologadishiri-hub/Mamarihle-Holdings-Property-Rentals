@@ -11,7 +11,7 @@ import {
 } from "@/data/properties";
 import { cn } from "@/lib/utils";
 
-const VALID_LOCATIONS: LocationSlug[] = ["white-city", "vusmuz", "mhluzi"];
+const VALID_LOCATIONS: LocationSlug[] = ["white-city", "vusimuzi", "mhluzi"];
 
 function isLocationSlug(value: unknown): value is LocationSlug {
   return typeof value === "string" && VALID_LOCATIONS.includes(value as LocationSlug);
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/rooms")({
       {
         name: "description",
         content:
-          "Browse residential rental rooms in White City, Vusmuz, and Mhluzi with clear monthly Rand pricing, facilities, and occupancy details.",
+          "Browse residential rental rooms in White City, Vusimuzi, and Mhluzi with clear monthly Rand pricing, facilities, and occupancy details.",
       },
       { property: "og:title", content: "Available Rooms | Mamarihle Holdings" },
       {
@@ -81,7 +81,7 @@ function RoomsPage() {
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
           <p>
             <strong>Pricing &amp; Facilities Notice:</strong> Monthly rentals follow the confirmed
-            bands for each area — White City R1,600–R2,400, Vusmuz R700–R1,400, and Mhluzi
+            bands for each area — White City R1,600–R2,400, Vusimuzi R700–R1,400, and Mhluzi
             R2,400–R2,500. Every Mhluzi room includes a private shower, toilet, built-in wardrobe,
             and kitchenette. Room availability is illustrative until confirmed on enquiry.
           </p>
