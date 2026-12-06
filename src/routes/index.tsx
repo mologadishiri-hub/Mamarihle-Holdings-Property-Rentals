@@ -40,10 +40,10 @@ function HomePage() {
     <>
       {/* Refined Hero Section */}
       <section className="relative overflow-hidden bg-charcoal text-ivory">
-        <GoldParticles density={30} />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--gold)_16%,transparent),transparent_65%)]" />
+        <GoldParticles density={34} />
+        <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--gold)_16%,transparent),transparent_65%)]" />
 
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
             <div>
               <p className="text-xs font-semibold tracking-[0.24em] text-gold uppercase">
@@ -72,25 +72,33 @@ function HomePage() {
             </div>
 
             <div className="flex justify-center lg:justify-end">
-              <div className="w-full max-w-md rounded-2xl border border-gold/35 bg-ivory p-8 shadow-2xl sm:p-10">
-                <img
-                  src={logoAsset.url}
-                  alt="Mamarihle Holdings — Affordable Accommodation. A Place to Call Home."
-                  className="mx-auto w-full max-w-[300px] object-contain mix-blend-multiply"
-                />
-                <div className="mh-gold-rule my-6" />
-                <div className="grid grid-cols-3 gap-2 text-center text-charcoal">
-                  <div>
-                    <p className="font-serif text-xl font-semibold">3</p>
-                    <p className="text-[11px] font-medium text-muted-foreground">Locations</p>
+              <div className="mh-logo-float w-full max-w-md">
+                <div className="mh-logo-aura" aria-hidden="true" />
+                <div className="mh-logo-card rounded-2xl border border-gold/40 bg-ivory p-8 sm:p-10">
+                  <div className="relative mx-auto w-full max-w-[300px]">
+                    <img
+                      src={logoAsset.url}
+                      alt="Mamarihle Holdings — Affordable Accommodation. A Place to Call Home."
+                      className="mx-auto block w-full object-contain mix-blend-multiply"
+                    />
+                    <div className="mh-logo-shimmer-zone" aria-hidden="true">
+                      <span className="mh-logo-shimmer-band" />
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-serif text-xl font-semibold">R700+</p>
-                    <p className="text-[11px] font-medium text-muted-foreground">Indicative Rent</p>
-                  </div>
-                  <div>
-                    <p className="font-serif text-xl font-semibold">1–2</p>
-                    <p className="text-[11px] font-medium text-muted-foreground">Occupants</p>
+                  <div className="mh-gold-rule my-6" />
+                  <div className="grid grid-cols-3 gap-2 text-center text-charcoal">
+                    <div>
+                      <p className="font-serif text-xl font-semibold">3</p>
+                      <p className="text-[11px] font-medium text-muted-foreground">Locations</p>
+                    </div>
+                    <div>
+                      <p className="font-serif text-xl font-semibold">R700+</p>
+                      <p className="text-[11px] font-medium text-muted-foreground">Indicative Rent</p>
+                    </div>
+                    <div>
+                      <p className="font-serif text-xl font-semibold">1–2</p>
+                      <p className="text-[11px] font-medium text-muted-foreground">Occupants</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -127,7 +135,7 @@ function HomePage() {
             className="mh-bento-tile group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-charcoal p-7 text-ivory md:col-span-4"
           >
             <GoldParticles density={14} />
-            <div className="relative">
+            <div className="relative z-10">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-gold uppercase">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 Location 01
@@ -139,7 +147,7 @@ function HomePage() {
                 {PROPERTY_LOCATIONS[0]?.summary}
               </p>
             </div>
-            <div className="relative mt-8 flex items-center justify-between border-t border-gold/25 pt-4 text-xs font-medium text-gold-soft">
+            <div className="relative z-10 mt-8 flex items-center justify-between border-t border-gold/25 pt-4 text-xs font-medium text-gold-soft">
               <span>{PROPERTY_LOCATIONS[0]?.indicativeRange}</span>
               <span className="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-1">
                 View rooms <ArrowRight className="h-3.5 w-3.5" />
@@ -291,7 +299,7 @@ function HomePage() {
       <RevealSection className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="relative overflow-hidden rounded-2xl border border-gold/35 bg-charcoal px-6 py-12 text-center text-ivory sm:px-12 sm:py-16">
           <GoldParticles density={18} />
-          <div className="relative mx-auto max-w-2xl">
+          <div className="relative z-10 mx-auto max-w-2xl">
             <div className="mx-auto mb-4 flex items-center justify-center gap-4 text-xs font-medium text-gold-soft">
               <span className="inline-flex items-center gap-1.5">
                 <Building2 className="h-4 w-4 text-gold" aria-hidden="true" />
