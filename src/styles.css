@@ -222,6 +222,33 @@
   transform: translateY(0);
 }
 
+@keyframes mh-waterfall-flow {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.mh-waterfall-stream {
+  position: absolute;
+  top: 0;
+  height: 200%;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 12%,
+    color-mix(in oklab, var(--gold) 55%, transparent) 24%,
+    color-mix(in oklab, var(--ivory) 50%, transparent) 30%,
+    color-mix(in oklab, var(--gold) 45%, transparent) 36%,
+    transparent 50%
+  );
+  will-change: transform;
+  transform: translate3d(0, -50%, 0);
+  animation: mh-waterfall-flow var(--mh-wf-duration, 12s) linear var(--mh-wf-delay, 0s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -231,6 +258,11 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .mh-waterfall-stream {
+    animation: none;
+    transform: translate3d(0, 0, 0);
   }
 
   .mh-card-hover:hover,

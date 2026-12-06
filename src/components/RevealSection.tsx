@@ -20,6 +20,12 @@ export function RevealSection({ children, className, id }: RevealSectionProps) {
       return;
     }
 
+    // Reveal immediately if already within the initial viewport (especially on mobile)
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -27,7 +33,7 @@ export function RevealSection({ children, className, id }: RevealSectionProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -32px 0px" },
+      { threshold: 0.01, rootMargin: "0px 0px -8px 0px" },
     );
 
     observer.observe(el);
