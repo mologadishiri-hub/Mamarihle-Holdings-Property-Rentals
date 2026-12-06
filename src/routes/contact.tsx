@@ -223,7 +223,7 @@ function ContactPage() {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Your full name"
-                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground/70 focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     />
                   </div>
 
@@ -238,7 +238,7 @@ function ContactPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="e.g. 072 000 0000"
-                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground/70 focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     />
                   </div>
                 </div>
@@ -254,7 +254,7 @@ function ContactPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground/70 focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     />
                   </div>
 
@@ -306,7 +306,7 @@ function ContactPage() {
                       value={roomInterest}
                       onChange={(e) => setRoomInterest(e.target.value)}
                       placeholder="e.g. Single room or couple room"
-                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground/70 focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     />
                   </div>
                 </div>
@@ -362,7 +362,7 @@ function ContactPage() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share your preferred move-in date, budget range, or questions about room facilities..."
-                    className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground/70 focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                    className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                   />
                 </div>
 
