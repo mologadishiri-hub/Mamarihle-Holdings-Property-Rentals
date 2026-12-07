@@ -7,8 +7,6 @@ import {
   BOT_MESSAGE,
   DUPLICATE_WINDOW_MS,
   RATE_LIMIT_MESSAGE,
-  RATE_LIMITS,
-  isRateLimited,
   isValidToken,
   looksLikeBot,
 } from "@/lib/viewings.guard";
@@ -80,27 +78,17 @@ export const submitViewingAppointment = createServerFn({ method: "POST" })
     const ip = getRequestIP()?.trim();
     if (!ip) return { ok: false, error: UNAVAILABLE_MESSAGE };
     const ipHash = await sha256Hex(`mamarihle-viewings:${ip}`);
-    const longest = Math.max(...RATE_LIMITS.map((l) => l.windowMs));
-    const since = new Date(now - longest).toISOString();
-    const { data: attempts, error: attemptsError } = await supabaseAdmin
-      .from("viewing_submission_attempts")
-      .select("created_at")
-      .eq("ip_hash", ipHash)
-      .gte("created_at", since);
-    if (attemptsError || !attempts) {
-      console.error("Rate-limit lookup failed:", attemptsError?.message);
+    // Atomic, locked count-and-record in the database: simultaneous requests cannot
+    // exceed the limits, and any failure refuses the enquiry (fail closed).
+    const { data: admitted, error: admitError } = await supabaseAdmin.rpc(
+      "admit_viewing_attempt",
+      { _ip_hash: ipHash },
+    );
+    if (admitError || typeof admitted !== "boolean") {
+      console.error("Rate-limit check failed:", admitError?.message);
       return { ok: false, error: UNAVAILABLE_MESSAGE };
     }
-    if (isRateLimited(attempts.map((x) => Date.parse(x.created_at)), now)) {
-      return { ok: false, error: RATE_LIMIT_MESSAGE };
-    }
-    const { error: recordError } = await supabaseAdmin
-      .from("viewing_submission_attempts")
-      .insert({ ip_hash: ipHash });
-    if (recordError) {
-      console.error("Rate-limit record failed:", recordError.message);
-      return { ok: false, error: UNAVAILABLE_MESSAGE };
-    }
+    if (!admitted) return { ok: false, error: RATE_LIMIT_MESSAGE };
 
     // Identical enquiry recently → do not save twice.
     const { data: dup, error: dupError } = await supabaseAdmin

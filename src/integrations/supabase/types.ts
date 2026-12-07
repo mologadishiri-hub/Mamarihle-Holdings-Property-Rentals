@@ -93,7 +93,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admit_viewing_attempt: { Args: { _ip_hash: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
