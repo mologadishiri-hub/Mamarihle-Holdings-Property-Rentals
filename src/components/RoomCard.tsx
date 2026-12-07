@@ -10,19 +10,27 @@ interface RoomCardProps {
 
 export function RoomCard({ room }: RoomCardProps) {
   const isAvailable = room.availability === "available";
+  const isOccupied = room.availability === "occupied";
+  const badgeLabel = isAvailable
+    ? "Available"
+    : isOccupied
+      ? "Occupied"
+      : "Contact us to confirm availability.";
 
   return (
     <article className="mh-card-hover flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card">
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <span
           className={cn(
-            "inline-flex w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase",
+            "inline-flex w-fit rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide",
             isAvailable
-              ? "bg-gold text-charcoal-deep"
-              : "border border-taupe/40 bg-charcoal-deep text-ivory",
+              ? "bg-gold text-charcoal-deep uppercase"
+              : isOccupied
+                ? "border border-taupe/40 bg-charcoal-deep text-ivory uppercase"
+                : "border border-gold/45 bg-gold/15 text-charcoal",
           )}
         >
-          {isAvailable ? "Available (Sample)" : "Occupied (Sample)"}
+          {badgeLabel}
         </span>
 
         <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
@@ -64,12 +72,12 @@ export function RoomCard({ room }: RoomCardProps) {
         </div>
 
         <div className="mt-auto pt-5">
-          <Button asChild variant={isAvailable ? "gold" : "outlineGold"} className="w-full">
+          <Button asChild variant={isOccupied ? "outlineGold" : "gold"} className="w-full">
             <Link
               to="/contact"
               search={{ location: room.locationSlug, room: room.title }}
             >
-              {isAvailable ? "Book a Viewing" : "Register Interest"}
+              {isOccupied ? "Register Interest" : "Book a Viewing"}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>

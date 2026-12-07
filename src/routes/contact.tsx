@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
   Calendar,
   CheckCircle2,
   Clock,
+  Info,
   Mail,
   MapPin,
   MessageCircle,
@@ -18,10 +19,13 @@ import {
   BUSINESS_CONTACT,
   PROPERTY_LOCATIONS,
   RENTAL_PROCESS_STEPS,
+  buildWhatsAppUrl,
+  getRoomsByLocation,
   type LocationSlug,
 } from "@/data/properties";
 import { submitViewingAppointment } from "@/lib/viewings.functions";
 import {
+  PREFERRED_CONTACT_METHODS,
   VIEWING_TIME_SLOTS,
   getTodayIsoDate,
   validateViewingAppointment,
@@ -75,18 +79,42 @@ function ContactPage() {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [location, setLocation] = useState<string>(initialLocation ?? "white-city");
+  const [preferredContactMethod, setPreferredContactMethod] = useState<string>(
+    PREFERRED_CONTACT_METHODS[0],
+  );
+  const [location, setLocation] = useState<LocationSlug>(initialLocation ?? "white-city");
   const [occupancy, setOccupancy] = useState("Single individual");
-  const [roomInterest, setRoomInterest] = useState(initialRoom ?? "");
+  const [roomInterest, setRoomInterest] = useState(initialRoom ?? "Any suitable room");
+  const [expectedMoveInDate, setExpectedMoveInDate] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredTime, setPreferredTime] = useState<string>(VIEWING_TIME_SLOTS[0]);
   const [message, setMessage] = useState("");
+  const [privacyAcknowledged, setPrivacyAcknowledged] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const selectedLocationName =
     PROPERTY_LOCATIONS.find((l) => l.slug === location)?.name ?? location;
+  const locationRooms = getRoomsByLocation(location);
+  const roomOptions = Array.from(
+    new Set([
+      ...(initialRoom ? [initialRoom] : []),
+      ...locationRooms.map((r) => `${r.title} (R${r.monthlyRentZar.toLocaleString("en-ZA")}/month)`),
+      "Any suitable room",
+    ]),
+  );
+
+  const handleLocationChange = (nextLocation: LocationSlug) => {
+    setLocation(nextLocation);
+    const nextRooms = getRoomsByLocation(nextLocation);
+    const nextOptionLabels = nextRooms.map(
+      (r) => `${r.title} (R${r.monthlyRentZar.toLocaleString("en-ZA")}/month)`,
+    );
+    if (roomInterest !== "Any suitable room" && !nextOptionLabels.includes(roomInterest)) {
+      setRoomInterest(nextOptionLabels[0] ?? "Any suitable room");
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -94,12 +122,15 @@ function ContactPage() {
       fullName,
       phone,
       email,
+      preferredContactMethod,
       locationSlug: location,
       occupancy,
       roomInterest,
+      expectedMoveInDate,
       preferredDate,
       preferredTime,
       notes: message,
+      privacyAcknowledged,
     };
 
     const check = validateViewingAppointment(payload, todayIso);
@@ -117,7 +148,7 @@ function ContactPage() {
         return;
       }
       setSubmitted(true);
-      toast.success("Viewing appointment request saved.");
+      toast.success("Viewing enquiry received — pending confirmation by Mamarihle Holdings.");
     } catch {
       setError("Could not submit your viewing request right now. Please try again or reach us on WhatsApp.");
     } finally {
@@ -125,11 +156,9 @@ function ContactPage() {
     }
   };
 
-  const whatsappUrl = BUSINESS_CONTACT.whatsappNumber
-    ? `https://wa.me/${BUSINESS_CONTACT.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
-        `Hello Mamarihle Holdings, I would like to book a room viewing in ${selectedLocationName}${roomInterest ? ` (${roomInterest})` : ""}${preferredDate ? ` on ${preferredDate} (${preferredTime})` : ""}.`,
-      )}`
-    : null;
+  const whatsappUrl = buildWhatsAppUrl(
+    `Hello Mamarihle Holdings, I would like to request a room viewing in ${selectedLocationName}${roomInterest ? ` (${roomInterest})` : ""}${preferredDate ? ` on ${preferredDate} (${preferredTime})` : ""}.`,
+  );
 
   return (
     <>
@@ -157,9 +186,16 @@ function ContactPage() {
               Book a Room Viewing Appointment
             </h2>
             <p className="mt-1.5 text-sm text-muted-foreground">
-              No upfront payment is required to view a room. Payment happens by bank transfer only
-              after viewing and signing a lease agreement.
+              Submit a viewing request below. Appointments are not confirmed until Mamarihle
+              Holdings contacts you directly to confirm availability and share the exact address.
             </p>
+            <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-gold/40 bg-gold/10 px-3.5 py-2.5 text-xs leading-relaxed text-charcoal">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <p>
+                This is a viewing enquiry only — please do not submit identity documents, banking
+                details, or financial statements here.
+              </p>
+            </div>
 
             {submitted ? (
               <div className="mt-8 rounded-xl border border-gold/50 bg-gold/10 p-6">
@@ -167,19 +203,21 @@ function ContactPage() {
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
                     <h3 className="font-serif text-lg font-semibold text-charcoal">
-                      Viewing Request Received, {fullName}
+                      Viewing Enquiry Received (Pending Confirmation)
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-charcoal/85">
-                      Your viewing appointment request for <strong>{selectedLocationName}</strong>
-                      {roomInterest ? ` (${roomInterest})` : ""} on{" "}
-                      <strong>{preferredDate}</strong> ({preferredTime}) has been saved. Mamarihle
-                      Holdings will contact you on <strong>{phone}</strong> to confirm your viewing
-                      and share the exact address.
+                      Thank you, <strong>{fullName}</strong>. Your viewing request for{" "}
+                      <strong>{selectedLocationName}</strong> ({roomInterest}) on{" "}
+                      <strong>{preferredDate}</strong> ({preferredTime}) has been recorded. Please
+                      note that your appointment is <strong>not yet confirmed</strong> — Mamarihle
+                      Holdings will contact you via <strong>{preferredContactMethod}</strong> (
+                      {preferredContactMethod === "Email" ? email : phone}) to confirm availability,
+                      your viewing slot, and the exact address.
                     </p>
                     <div className="mt-4 flex flex-wrap gap-3">
                       {whatsappUrl && (
                         <Button asChild variant="gold" size="sm">
-                          <a href={whatsappUrl} target="_blank" rel="noreferrer">
+                          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                             <MessageCircle className="h-4 w-4" />
                             Follow Up on WhatsApp
                           </a>
@@ -192,9 +230,10 @@ function ContactPage() {
                         onClick={() => {
                           setSubmitted(false);
                           setMessage("");
+                          setPrivacyAcknowledged(false);
                         }}
                       >
-                        Book Another Viewing
+                        Submit Another Enquiry
                       </Button>
                     </div>
                   </div>
@@ -214,30 +253,32 @@ function ContactPage() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="fullName" className="block text-xs font-semibold text-charcoal">
-                      Full Name *
+                      Full Name and Surname *
                     </label>
                     <input
                       id="fullName"
                       type="text"
                       required
+                      autoComplete="name"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Your full name"
+                      placeholder="e.g. Thabo Mokoena"
                       className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="phone" className="block text-xs font-semibold text-charcoal">
-                      Phone / WhatsApp Number *
+                    <label htmlFor="email" className="block text-xs font-semibold text-charcoal">
+                      Email Address *
                     </label>
                     <input
-                      id="phone"
-                      type="tel"
+                      id="email"
+                      type="email"
                       required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="e.g. 072 000 0000"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
                       className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     />
                   </div>
@@ -245,32 +286,78 @@ function ContactPage() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="email" className="block text-xs font-semibold text-charcoal">
-                      Email Address (Optional)
+                    <label htmlFor="phone" className="block text-xs font-semibold text-charcoal">
+                      Contact Number (Phone / WhatsApp) *
                     </label>
                     <input
-                      id="email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
+                      id="phone"
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="e.g. 083 000 0000"
                       className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     />
                   </div>
 
                   <div>
+                    <label
+                      htmlFor="preferredContactMethod"
+                      className="block text-xs font-semibold text-charcoal"
+                    >
+                      Preferred Contact Method *
+                    </label>
+                    <select
+                      id="preferredContactMethod"
+                      value={preferredContactMethod}
+                      onChange={(e) => setPreferredContactMethod(e.target.value)}
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                    >
+                      {PREFERRED_CONTACT_METHODS.map((method) => (
+                        <option key={method} value={method}>
+                          {method}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
                     <label htmlFor="location" className="block text-xs font-semibold text-charcoal">
-                      Preferred Location
+                      Preferred Property Location *
                     </label>
                     <select
                       id="location"
                       value={location}
-                      onChange={(e) => setLocation(e.target.value)}
+                      onChange={(e) => handleLocationChange(e.target.value as LocationSlug)}
                       className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     >
                       {PROPERTY_LOCATIONS.map((loc) => (
                         <option key={loc.slug} value={loc.slug}>
-                          {loc.name}
+                          {loc.name} ({loc.indicativeRange})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="roomInterest"
+                      className="block text-xs font-semibold text-charcoal"
+                    >
+                      Preferred Room Type *
+                    </label>
+                    <select
+                      id="roomInterest"
+                      value={roomInterest}
+                      onChange={(e) => setRoomInterest(e.target.value)}
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                    >
+                      {roomOptions.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
                         </option>
                       ))}
                     </select>
@@ -280,7 +367,7 @@ function ContactPage() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="occupancy" className="block text-xs font-semibold text-charcoal">
-                      Occupancy Type
+                      Occupancy Type *
                     </label>
                     <select
                       id="occupancy"
@@ -295,18 +382,18 @@ function ContactPage() {
 
                   <div>
                     <label
-                      htmlFor="roomInterest"
+                      htmlFor="expectedMoveInDate"
                       className="block text-xs font-semibold text-charcoal"
                     >
-                      Room of Interest (Optional)
+                      Expected Move-In Date (Optional)
                     </label>
                     <input
-                      id="roomInterest"
-                      type="text"
-                      value={roomInterest}
-                      onChange={(e) => setRoomInterest(e.target.value)}
-                      placeholder="e.g. Single room or couple room"
-                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
+                      id="expectedMoveInDate"
+                      type="date"
+                      min={todayIso}
+                      value={expectedMoveInDate}
+                      onChange={(e) => setExpectedMoveInDate(e.target.value)}
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                     />
                   </div>
                 </div>
@@ -354,17 +441,39 @@ function ContactPage() {
 
                 <div>
                   <label htmlFor="message" className="block text-xs font-semibold text-charcoal">
-                    Additional Notes or Questions (Optional)
+                    Additional Message or Enquiry (Optional)
                   </label>
                   <textarea
                     id="message"
                     rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share your preferred move-in date, budget range, or questions about room facilities..."
+                    placeholder="Share any questions about room facilities, parking, or viewing times..."
                     className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted-foreground focus:border-gold focus:outline-hidden focus:ring-2 focus:ring-gold/30"
                   />
                 </div>
+
+                <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-background px-3.5 py-3 text-xs leading-relaxed text-charcoal">
+                  <input
+                    id="privacyAcknowledged"
+                    type="checkbox"
+                    checked={privacyAcknowledged}
+                    onChange={(e) => setPrivacyAcknowledged(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-border accent-gold"
+                  />
+                  <span>
+                    I acknowledge the{" "}
+                    <Link
+                      to="/policies"
+                      hash="privacy-policy"
+                      className="font-semibold text-charcoal underline decoration-gold underline-offset-2 hover:text-gold"
+                    >
+                      Privacy Notice
+                    </Link>{" "}
+                    and consent to Mamarihle Holdings using my details to respond to this viewing
+                    enquiry. I understand this request does not confirm an appointment or tenancy. *
+                  </span>
+                </label>
 
                 <Button
                   type="submit"
@@ -374,7 +483,7 @@ function ContactPage() {
                   disabled={submitting}
                 >
                   <Calendar className="h-4 w-4" aria-hidden="true" />
-                  {submitting ? "Booking Viewing..." : "Book Viewing Appointment"}
+                  {submitting ? "Submitting Request..." : "Request Viewing Appointment"}
                 </Button>
               </form>
             )}
@@ -446,7 +555,7 @@ function ContactPage() {
               <div className="mt-6 border-t border-gold/25 pt-5">
                 {whatsappUrl ? (
                   <Button asChild variant="gold" className="w-full">
-                    <a href={whatsappUrl} target="_blank" rel="noreferrer">
+                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                       <MessageCircle className="h-4 w-4" />
                       Enquire on WhatsApp
                     </a>

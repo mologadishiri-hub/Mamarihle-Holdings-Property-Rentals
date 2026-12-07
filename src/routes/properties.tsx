@@ -64,6 +64,7 @@ function PropertiesPage() {
         {PROPERTY_LOCATIONS.map((location, index) => {
           const rooms = getRoomsByLocation(location.slug);
           const availableCount = rooms.filter((r) => r.availability === "available").length;
+          const hasConfirmedStatuses = rooms.some((r) => r.availability !== "unconfirmed");
 
           return (
             <RevealSection
@@ -96,7 +97,9 @@ function PropertiesPage() {
 
                   <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
                     <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-medium text-charcoal">
-                      {availableCount} of {rooms.length} rooms available
+                      {hasConfirmedStatuses
+                        ? `${availableCount} of ${rooms.length} rooms available`
+                        : "Contact us to confirm availability"}
                     </span>
                     <Button asChild variant="outlineGold" size="sm">
                       <Link to="/rooms" search={{ location: location.slug }}>

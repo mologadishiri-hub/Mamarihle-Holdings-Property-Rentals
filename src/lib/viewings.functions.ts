@@ -23,12 +23,15 @@ export const submitViewingAppointment = createServerFn({ method: "POST" })
         full_name: validated.data.fullName,
         phone: validated.data.phone,
         email: validated.data.email,
+        preferred_contact_method: validated.data.preferredContactMethod,
         location_slug: validated.data.locationSlug,
         occupancy: validated.data.occupancy,
         room_interest: validated.data.roomInterest,
+        expected_move_in_date: validated.data.expectedMoveInDate,
         preferred_date: validated.data.preferredDate,
         preferred_time: validated.data.preferredTime,
         notes: validated.data.notes,
+        privacy_acknowledged: validated.data.privacyAcknowledged,
       })
       .select("id, created_at")
       .single();

@@ -1,6 +1,6 @@
 export type LocationSlug = "white-city" | "vusimuzi" | "mhluzi";
 
-export type AvailabilityStatus = "available" | "occupied";
+export type AvailabilityStatus = "available" | "occupied" | "unconfirmed";
 
 /** Confirmed monthly rental band for a location, in South African Rand. */
 export interface PriceBand {
@@ -33,7 +33,6 @@ export interface RoomListing {
   facilitiesNote: string;
   /** True when the facilities below are confirmed for this room by Mamarihle Holdings. */
   facilitiesConfirmed: boolean;
-  isSample: true;
 }
 
 export interface BusinessContactConfig {
@@ -136,99 +135,93 @@ export const PROPERTY_LOCATIONS: PropertyLocation[] = [
  * Room listings: monthly rentals sit inside each location's confirmed price band.
  * Mhluzi facilities are confirmed for every room; facilities at the other two
  * locations stay indicative until confirmed per room. Availability remains
- * illustrative until confirmed on enquiry.
+ * unconfirmed until verified directly on enquiry.
  */
 export const ROOM_LISTINGS: RoomListing[] = [
   {
-    id: "wc-sample-01",
-    title: "Standard Single Room — Sample A",
+    id: "wc-room-01",
+    title: "Standard Single Room",
     locationSlug: "white-city",
     locationName: "White City",
     monthlyRentZar: 1600,
     occupancy: "Single individual",
-    availability: "available",
+    availability: "unconfirmed",
     description:
       "Compact, tidy residential room suitable for a single working tenant looking for affordable monthly accommodation in White City.",
     facilities: ["Shared bathroom & toilet", "Secure yard access", "Tiled flooring"],
     facilitiesNote: "Indicative facilities — exact room fittings confirmed during viewing.",
     facilitiesConfirmed: false,
-    isSample: true,
   },
   {
-    id: "wc-sample-02",
-    title: "Spacious Couple Room — Sample B",
+    id: "wc-room-02",
+    title: "Spacious Couple Room",
     locationSlug: "white-city",
     locationName: "White City",
     monthlyRentZar: 2400,
     occupancy: "Single individual or couple",
-    availability: "available",
+    availability: "unconfirmed",
     description:
       "Larger residential room suited to a couple or individual requiring extra living space in White City.",
     facilities: ["Private shower & toilet", "Kitchenette sink counter", "Secure yard access"],
     facilitiesNote: "Indicative facilities — exact room fittings confirmed during viewing.",
     facilitiesConfirmed: false,
-    isSample: true,
   },
   {
-    id: "vm-sample-01",
-    title: "Essential Single Room — Sample A",
+    id: "vm-room-01",
+    title: "Essential Single Room",
     locationSlug: "vusimuzi",
     locationName: "Vusimuzi",
     monthlyRentZar: 700,
     occupancy: "Single individual",
-    availability: "available",
+    availability: "unconfirmed",
     description:
       "Budget-friendly single room providing clean, straightforward accommodation in the Vusimuzi area.",
     facilities: ["Shared toilet & shower", "Prepaid electricity meter", "Walled perimeter"],
     facilitiesNote: "Indicative facilities — exact room fittings confirmed during viewing.",
     facilitiesConfirmed: false,
-    isSample: true,
   },
   {
-    id: "vm-sample-02",
-    title: "Self-Contained Room — Sample B",
+    id: "vm-room-02",
+    title: "Self-Contained Room",
     locationSlug: "vusimuzi",
     locationName: "Vusimuzi",
     monthlyRentZar: 1400,
     occupancy: "Couple",
-    availability: "occupied",
+    availability: "unconfirmed",
     description:
       "Well-proportioned room for a couple with private ablutions and practical everyday convenience in Vusimuzi.",
     facilities: ["Private shower & toilet", "Built-in wardrobe", "Kitchenette prep area", "Secure gate"],
     facilitiesNote:
-      "Indicative facilities — exact room fittings confirmed during viewing. Listed as occupied; enquire for upcoming availability.",
+      "Indicative facilities — exact room fittings confirmed during viewing.",
     facilitiesConfirmed: false,
-    isSample: true,
   },
   {
-    id: "mh-sample-01",
-    title: "Comfortable Single Room — Sample A",
+    id: "mh-room-01",
+    title: "Comfortable Single Room",
     locationSlug: "mhluzi",
     locationName: "Mhluzi",
     monthlyRentZar: 2400,
     occupancy: "Single individual",
-    availability: "available",
+    availability: "unconfirmed",
     description:
       "Neat single-occupancy room in Mhluzi suited to working professionals seeking reliable monthly accommodation.",
     facilities: ["Private shower", "Private toilet", "Built-in wardrobe", "Kitchenette"],
     facilitiesNote: "Facilities confirmed for all Mhluzi rooms; monthly rentals R2,400 – R2,500.",
     facilitiesConfirmed: true,
-    isSample: true,
   },
   {
-    id: "mh-sample-02",
-    title: "Deluxe Couple Room — Sample B",
+    id: "mh-room-02",
+    title: "Deluxe Couple Room",
     locationSlug: "mhluzi",
     locationName: "Mhluzi",
     monthlyRentZar: 2500,
     occupancy: "Single individual or couple",
-    availability: "available",
+    availability: "unconfirmed",
     description:
       "Generous Mhluzi room offering independent living with private ablutions and a dedicated kitchenette.",
     facilities: ["Private shower", "Private toilet", "Built-in wardrobe", "Kitchenette"],
     facilitiesNote: "Facilities confirmed for all Mhluzi rooms; monthly rentals R2,400 – R2,500.",
     facilitiesConfirmed: true,
-    isSample: true,
   },
 ];
 
@@ -246,4 +239,11 @@ export function getOverallRentRange(): PriceBand {
     minZar: Math.min(...PROPERTY_LOCATIONS.map((loc) => loc.priceBand.minZar)),
     maxZar: Math.max(...PROPERTY_LOCATIONS.map((loc) => loc.priceBand.maxZar)),
   };
+}
+
+/** Standard WhatsApp click-to-chat URL with encoded enquiry message. */
+export function buildWhatsAppUrl(message: string): string | null {
+  if (!BUSINESS_CONTACT.whatsappNumber) return null;
+  const digits = BUSINESS_CONTACT.whatsappNumber.replace(/\D/g, "");
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

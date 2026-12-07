@@ -1,9 +1,14 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import logoAsset from "@/assets/mamarihle-logo.png.asset.json";
+import { BrandTicker } from "@/components/BrandTicker";
 import { Button } from "@/components/ui/button";
-import { PROPERTY_LOCATIONS } from "@/data/properties";
+import {
+  BUSINESS_CONTACT,
+  PROPERTY_LOCATIONS,
+  buildWhatsAppUrl,
+} from "@/data/properties";
 
 const NAV_LINKS = [
   { to: "/", label: "Home", exact: true },
@@ -15,6 +20,9 @@ const NAV_LINKS = [
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const footerWhatsAppUrl = buildWhatsAppUrl(
+    "Hello Mamarihle Holdings, I would like to enquire about room availability and booking a viewing.",
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -109,8 +117,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
 
       <footer className="border-t border-gold/25 bg-charcoal text-ivory">
+        {/* Section 1: Company Information */}
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <div className="inline-flex items-center gap-3 rounded-lg bg-ivory px-3.5 py-2">
                 <img
@@ -129,6 +138,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 Providing accessible residential accommodation for single individuals and couples
                 across White City, Vusimuzi, and Mhluzi.
               </p>
+              <Link
+                to="/about"
+                className="mt-3 inline-block text-xs font-semibold text-gold transition-colors hover:text-gold-soft"
+              >
+                Read About Us →
+              </Link>
             </div>
 
             <div>
@@ -163,12 +178,97 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 Monthly rentals: R700 – R2,500 across White City, Vusimuzi, and Mhluzi.
               </p>
             </div>
-          </div>
 
-          <div className="mh-gold-rule mt-10" />
-          <div className="mt-6 flex flex-col items-start justify-between gap-2 text-xs text-taupe sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} Mamarihle Holdings – Property Rentals.</p>
-            <p>Sample listings shown where final room details are pending.</p>
+            <div>
+              <h2 className="font-serif text-base font-semibold text-ivory">Contact Information</h2>
+              <ul className="mt-4 space-y-3 text-sm text-taupe">
+                {BUSINESS_CONTACT.phoneDisplay && (
+                  <li className="flex items-start gap-2.5">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                    <div className="space-y-1">
+                      <a
+                        href={`tel:${BUSINESS_CONTACT.phoneDisplay.replace(/\s+/g, "")}`}
+                        className="block transition-colors hover:text-gold"
+                      >
+                        {BUSINESS_CONTACT.phoneDisplay}
+                      </a>
+                      {BUSINESS_CONTACT.altPhoneDisplay && (
+                        <a
+                          href={`tel:${BUSINESS_CONTACT.altPhoneDisplay.replace(/\s+/g, "")}`}
+                          className="block transition-colors hover:text-gold"
+                        >
+                          {BUSINESS_CONTACT.altPhoneDisplay}
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                )}
+                {BUSINESS_CONTACT.email && (
+                  <li className="flex items-start gap-2.5">
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                    <a
+                      href={`mailto:${BUSINESS_CONTACT.email}`}
+                      className="break-words text-xs transition-colors hover:text-gold sm:text-[13px]"
+                    >
+                      {BUSINESS_CONTACT.email}
+                    </a>
+                  </li>
+                )}
+                {footerWhatsAppUrl && (
+                  <li className="pt-1">
+                    <a
+                      href={footerWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-md border border-gold/45 bg-gold/10 px-3 py-1.5 text-xs font-semibold text-gold-soft transition-colors hover:border-gold hover:bg-gold hover:text-charcoal-deep"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      Chat on WhatsApp
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 2: Animated Brand Ticker */}
+        <BrandTicker />
+
+        {/* Section 3: Legal and Copyright */}
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-4 text-xs text-taupe md:flex-row md:items-center">
+            <nav aria-label="Policies and legal" className="flex flex-wrap gap-x-5 gap-y-2">
+              <Link
+                to="/policies"
+                hash="privacy-policy"
+                className="transition-colors hover:text-gold"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to="/policies"
+                hash="website-terms"
+                className="transition-colors hover:text-gold"
+              >
+                Website Terms &amp; Conditions
+              </Link>
+              <Link
+                to="/policies"
+                hash="viewing-booking-policy"
+                className="transition-colors hover:text-gold"
+              >
+                Viewing &amp; Rental Policies
+              </Link>
+              <Link
+                to="/policies"
+                hash="house-rules"
+                className="transition-colors hover:text-gold"
+              >
+                House Rules
+              </Link>
+            </nav>
+            <p>© {new Date().getFullYear()} Mamarihle Holdings. All rights reserved.</p>
           </div>
         </div>
       </footer>

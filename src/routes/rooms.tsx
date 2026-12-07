@@ -51,10 +51,11 @@ function RoomsPage() {
     initialLocation ?? "all",
   );
   const [availableOnly, setAvailableOnly] = useState(false);
+  const hasConfirmedStatuses = ROOM_LISTINGS.some((room) => room.availability !== "unconfirmed");
 
   const filteredRooms = ROOM_LISTINGS.filter((room) => {
     if (selectedLocation !== "all" && room.locationSlug !== selectedLocation) return false;
-    if (availableOnly && room.availability !== "available") return false;
+    if (hasConfirmedStatuses && availableOnly && room.availability !== "available") return false;
     return true;
   });
 
@@ -88,7 +89,8 @@ function RoomsPage() {
             <strong>Pricing &amp; Facilities Notice:</strong> Monthly rentals follow the confirmed
             bands for each area — White City R1,600–R2,400, Vusimuzi R700–R1,400, and Mhluzi
             R2,400–R2,500. Every Mhluzi room includes a private shower, toilet, built-in wardrobe,
-            and kitchenette. Room availability is illustrative until confirmed on enquiry.
+            and kitchenette. Facilities at White City and Vusimuzi are indicative and confirmed
+            during viewing. Please contact us to confirm current room availability.
           </p>
         </div>
 
@@ -127,15 +129,17 @@ function RoomsPage() {
             })}
           </div>
 
-          <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs font-medium text-charcoal">
-            <input
-              type="checkbox"
-              checked={availableOnly}
-              onChange={(e) => setAvailableOnly(e.target.checked)}
-              className="h-4 w-4 rounded border-border accent-gold"
-            />
-            Show available only
-          </label>
+          {hasConfirmedStatuses && (
+            <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs font-medium text-charcoal">
+              <input
+                type="checkbox"
+                checked={availableOnly}
+                onChange={(e) => setAvailableOnly(e.target.checked)}
+                className="h-4 w-4 rounded border-border accent-gold"
+              />
+              Show available only
+            </label>
+          )}
         </div>
 
         <p className="mt-5 text-xs font-medium text-muted-foreground">

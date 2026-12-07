@@ -34,7 +34,9 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  const featuredRooms = ROOM_LISTINGS.filter((room) => room.availability === "available").slice(0, 3);
+  const featuredRooms = PROPERTY_LOCATIONS.map((loc) =>
+    ROOM_LISTINGS.find((room) => room.locationSlug === loc.slug),
+  ).filter((room): room is NonNullable<typeof room> => Boolean(room));
 
   return (
     <>
@@ -93,7 +95,7 @@ function HomePage() {
                     </div>
                     <div>
                       <p className="font-serif text-xl font-semibold">R700+</p>
-                      <p className="text-[11px] font-medium text-muted-foreground">Indicative Rent</p>
+                      <p className="text-[11px] font-medium text-muted-foreground">Monthly Rent</p>
                     </div>
                     <div>
                       <p className="font-serif text-xl font-semibold">1–2</p>

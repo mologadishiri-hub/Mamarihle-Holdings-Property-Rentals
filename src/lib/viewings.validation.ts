@@ -9,6 +9,9 @@ export const VALID_LOCATION_SLUGS: readonly LocationSlug[] = [
 export const VALID_OCCUPANCIES = ["Single individual", "Couple"] as const;
 export type OccupancyOption = (typeof VALID_OCCUPANCIES)[number];
 
+export const PREFERRED_CONTACT_METHODS = ["WhatsApp", "Phone call", "Email"] as const;
+export type PreferredContactMethod = (typeof PREFERRED_CONTACT_METHODS)[number];
+
 export const VIEWING_TIME_SLOTS = [
   "Morning (08:00 – 12:00)",
   "Afternoon (12:00 – 16:00)",
@@ -20,25 +23,31 @@ export type ViewingTimeSlot = (typeof VIEWING_TIME_SLOTS)[number];
 export interface ViewingAppointmentInput {
   fullName: string;
   phone: string;
-  email?: string;
+  email: string;
+  preferredContactMethod: string;
   locationSlug: string;
   occupancy: string;
-  roomInterest?: string;
+  roomInterest: string;
+  expectedMoveInDate?: string;
   preferredDate: string;
   preferredTime: string;
   notes?: string;
+  privacyAcknowledged: boolean;
 }
 
 export interface ValidatedViewingAppointment {
   fullName: string;
   phone: string;
-  email: string | null;
+  email: string;
+  preferredContactMethod: PreferredContactMethod;
   locationSlug: LocationSlug;
   occupancy: OccupancyOption;
-  roomInterest: string | null;
+  roomInterest: string;
+  expectedMoveInDate: string | null;
   preferredDate: string;
   preferredTime: ViewingTimeSlot;
   notes: string | null;
+  privacyAcknowledged: true;
 }
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -56,7 +65,7 @@ export function validateViewingAppointment(
 ): { ok: true; data: ValidatedViewingAppointment } | { ok: false; error: string } {
   const fullName = input.fullName.trim();
   if (fullName.length < 2 || fullName.length > 120) {
-    return { ok: false, error: "Please enter your full name." };
+    return { ok: false, error: "Please enter your full name and surname." };
   }
 
   const phone = input.phone.trim();
@@ -64,19 +73,41 @@ export function validateViewingAppointment(
     return { ok: false, error: "Please enter a valid phone or WhatsApp number." };
   }
 
-  const rawEmail = input.email?.trim() ?? "";
-  if (rawEmail.length > 0) {
-    if (rawEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
-      return { ok: false, error: "Please enter a valid email address or leave it blank." };
-    }
+  const email = input.email.trim();
+  if (email.length === 0 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, error: "Please enter a valid email address." };
+  }
+
+  if (
+    !PREFERRED_CONTACT_METHODS.includes(input.preferredContactMethod as PreferredContactMethod)
+  ) {
+    return { ok: false, error: "Please choose your preferred contact method." };
   }
 
   if (!VALID_LOCATION_SLUGS.includes(input.locationSlug as LocationSlug)) {
     return { ok: false, error: "Please choose White City, Vusimuzi, or Mhluzi." };
   }
 
+  const roomInterest = input.roomInterest.trim().slice(0, 160);
+  if (roomInterest.length < 2) {
+    return { ok: false, error: "Please select or enter your preferred room type." };
+  }
+
   if (!VALID_OCCUPANCIES.includes(input.occupancy as OccupancyOption)) {
     return { ok: false, error: "Please choose a valid occupancy type." };
+  }
+
+  const expectedMoveInDate = input.expectedMoveInDate?.trim() ?? "";
+  if (expectedMoveInDate.length > 0) {
+    if (!DATE_PATTERN.test(expectedMoveInDate)) {
+      return { ok: false, error: "Please enter a valid expected move-in date or leave it blank." };
+    }
+    if (expectedMoveInDate < todayIso) {
+      return {
+        ok: false,
+        error: "Expected move-in date cannot be in the past. Please choose today or a future date.",
+      };
+    }
   }
 
   const preferredDate = input.preferredDate.trim();
@@ -91,7 +122,13 @@ export function validateViewingAppointment(
     return { ok: false, error: "Please choose a preferred time slot." };
   }
 
-  const roomInterest = input.roomInterest?.trim().slice(0, 160) ?? "";
+  if (!input.privacyAcknowledged) {
+    return {
+      ok: false,
+      error: "Please acknowledge the Privacy Notice before submitting your viewing enquiry.",
+    };
+  }
+
   const notes = input.notes?.trim().slice(0, 1000) ?? "";
 
   return {
@@ -99,13 +136,16 @@ export function validateViewingAppointment(
     data: {
       fullName,
       phone,
-      email: rawEmail || null,
+      email,
+      preferredContactMethod: input.preferredContactMethod as PreferredContactMethod,
       locationSlug: input.locationSlug as LocationSlug,
       occupancy: input.occupancy as OccupancyOption,
-      roomInterest: roomInterest || null,
+      roomInterest,
+      expectedMoveInDate: expectedMoveInDate || null,
       preferredDate,
       preferredTime: input.preferredTime as ViewingTimeSlot,
       notes: notes || null,
+      privacyAcknowledged: true,
     },
   };
 }

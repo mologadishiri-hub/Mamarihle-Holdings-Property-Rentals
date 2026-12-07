@@ -3,11 +3,14 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import {
+  BUSINESS_CONTACT,
   PROPERTY_LOCATIONS,
   RENTAL_PROCESS_STEPS,
   ROOM_LISTINGS,
+  buildWhatsAppUrl,
   getRoomsByLocation,
 } from "@/data/properties";
+import { POLICY_SECTIONS } from "@/data/policies";
 import { validateViewingAppointment } from "@/lib/viewings.validation";
 import { routeTree } from "@/routeTree.gen";
 
@@ -65,23 +68,46 @@ describe("Mamarihle Holdings catalogue and routing rules", () => {
   });
 
   it("keeps all rentals within the R700 to R2,500 overall range", () => {
+    const rents = ROOM_LISTINGS.map((r) => r.monthlyRentZar).sort((a, b) => a - b);
+    expect(rents).toEqual([700, 1400, 1600, 2400, 2400, 2500]);
     for (const room of ROOM_LISTINGS) {
       expect(room.monthlyRentZar).toBeGreaterThanOrEqual(700);
       expect(room.monthlyRentZar).toBeLessThanOrEqual(2500);
-      expect(room.isSample).toBe(true);
+      expect(room.title.toLowerCase()).not.toContain("sample");
+      expect(room.description.toLowerCase()).not.toContain("sample");
     }
   });
 
-  it("matches all five requested website pages", () => {
+  it("matches all six website pages including policies", () => {
     const router = createRouter({
       routeTree,
       context: { queryClient: new QueryClient() },
     });
 
-    for (const path of ["/", "/about", "/properties", "/rooms", "/contact"]) {
+    for (const path of ["/", "/about", "/properties", "/rooms", "/contact", "/policies"]) {
       const matches = router.matchRoutes(path);
       expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     }
+  });
+
+  it("publishes all eight draft policy sections", () => {
+    expect(POLICY_SECTIONS).toHaveLength(8);
+    expect(POLICY_SECTIONS.map((p) => p.id)).toEqual([
+      "privacy-policy",
+      "website-terms",
+      "viewing-booking-policy",
+      "rental-application-policy",
+      "payments-deposit-policy",
+      "maintenance-repairs-policy",
+      "house-rules",
+      "complaints-disputes",
+    ]);
+  });
+
+  it("builds a standard encoded WhatsApp click-to-chat URL", () => {
+    expect(BUSINESS_CONTACT.whatsappNumber).toBe("27834418192");
+    const url = buildWhatsAppUrl("Hello Mamarihle Holdings");
+    expect(url).toBe("https://wa.me/27834418192?text=Hello%20Mamarihle%20Holdings");
   });
 
   it("defines the 5-step viewing-to-keys rental process in order", () => {
@@ -100,23 +126,65 @@ describe("Mamarihle Holdings catalogue and routing rules", () => {
         fullName: "Thabo Mokoena",
         phone: "083 441 8192",
         email: "thabo@example.com",
+        preferredContactMethod: "WhatsApp",
         locationSlug: "mhluzi",
         occupancy: "Single individual",
+        roomInterest: "Comfortable Single Room (R2,400/month)",
+        expectedMoveInDate: "2027-01-01",
         preferredDate: "2026-12-10",
         preferredTime: "Morning (08:00 – 12:00)",
+        privacyAcknowledged: true,
       },
       "2026-12-05",
     );
     expect(valid.ok).toBe(true);
 
+    const missingPrivacy = validateViewingAppointment(
+      {
+        fullName: "Thabo Mokoena",
+        phone: "083 441 8192",
+        email: "thabo@example.com",
+        preferredContactMethod: "WhatsApp",
+        locationSlug: "mhluzi",
+        occupancy: "Single individual",
+        roomInterest: "Any suitable room",
+        preferredDate: "2026-12-10",
+        preferredTime: "Morning (08:00 – 12:00)",
+        privacyAcknowledged: false,
+      },
+      "2026-12-05",
+    );
+    expect(missingPrivacy.ok).toBe(false);
+
+    const missingEmail = validateViewingAppointment(
+      {
+        fullName: "Thabo Mokoena",
+        phone: "083 441 8192",
+        email: "",
+        preferredContactMethod: "Phone call",
+        locationSlug: "white-city",
+        occupancy: "Couple",
+        roomInterest: "Any suitable room",
+        preferredDate: "2026-12-10",
+        preferredTime: "Afternoon (12:00 – 16:00)",
+        privacyAcknowledged: true,
+      },
+      "2026-12-05",
+    );
+    expect(missingEmail.ok).toBe(false);
+
     const pastDate = validateViewingAppointment(
       {
         fullName: "Thabo Mokoena",
         phone: "083 441 8192",
+        email: "thabo@example.com",
+        preferredContactMethod: "Phone call",
         locationSlug: "white-city",
         occupancy: "Couple",
+        roomInterest: "Any suitable room",
         preferredDate: "2026-12-01",
         preferredTime: "Afternoon (12:00 – 16:00)",
+        privacyAcknowledged: true,
       },
       "2026-12-05",
     );
@@ -126,10 +194,14 @@ describe("Mamarihle Holdings catalogue and routing rules", () => {
       {
         fullName: "Thabo Mokoena",
         phone: "083 441 8192",
+        email: "thabo@example.com",
+        preferredContactMethod: "Email",
         locationSlug: "unknown-area",
         occupancy: "Single individual",
+        roomInterest: "Any suitable room",
         preferredDate: "2026-12-10",
         preferredTime: "Flexible",
+        privacyAcknowledged: true,
       },
       "2026-12-05",
     );

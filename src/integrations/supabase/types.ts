@@ -18,41 +18,50 @@ export type Database = {
         Row: {
           created_at: string
           email: string | null
+          expected_move_in_date: string | null
           full_name: string
           id: string
           location_slug: string
           notes: string | null
           occupancy: string
           phone: string
+          preferred_contact_method: string | null
           preferred_date: string
           preferred_time: string
+          privacy_acknowledged: boolean
           room_interest: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
+          expected_move_in_date?: string | null
           full_name: string
           id?: string
           location_slug: string
           notes?: string | null
           occupancy: string
           phone: string
+          preferred_contact_method?: string | null
           preferred_date: string
           preferred_time: string
+          privacy_acknowledged?: boolean
           room_interest?: string | null
         }
         Update: {
           created_at?: string
           email?: string | null
+          expected_move_in_date?: string | null
           full_name?: string
           id?: string
           location_slug?: string
           notes?: string | null
           occupancy?: string
           phone?: string
+          preferred_contact_method?: string | null
           preferred_date?: string
           preferred_time?: string
+          privacy_acknowledged?: boolean
           room_interest?: string | null
         }
         Relationships: []

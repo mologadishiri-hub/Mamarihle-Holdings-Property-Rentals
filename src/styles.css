@@ -361,6 +361,31 @@
   animation: mh-waterfall-flow var(--mh-wf-duration, 12s) linear var(--mh-wf-delay, 0s) infinite;
 }
 
+@keyframes mh-ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.mh-ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: mh-ticker-scroll 34s linear infinite;
+}
+
+.mh-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.mh-ticker-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.25px color-mix(in oklab, var(--ivory) 82%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -385,6 +410,10 @@
 
   .mh-logo-shimmer-band {
     opacity: 0;
+  }
+
+  .mh-ticker-track {
+    animation: none;
   }
 
   .mh-logo-card:hover,
