@@ -9,7 +9,18 @@ export type SubmitViewingResult =
   | { ok: false; error: string };
 
 export const submitViewingAppointment = createServerFn({ method: "POST" })
-  .inputValidator((input: ViewingAppointmentInput) => input)
+  .inputValidator((input: unknown): ViewingAppointmentInput => {
+    const o = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
+    const str = (v: unknown) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "") : "");
+    return {
+      fullName: str(o["fullName"]), phone: str(o["phone"]), email: str(o["email"]),
+      preferredContactMethod: str(o["preferredContactMethod"]), locationSlug: str(o["locationSlug"]),
+      occupancy: str(o["occupancy"]), roomInterest: str(o["roomInterest"]),
+      expectedMoveInDate: str(o["expectedMoveInDate"]), preferredDate: str(o["preferredDate"]),
+      preferredTime: str(o["preferredTime"]), notes: str(o["notes"]),
+      privacyAcknowledged: o["privacyAcknowledged"] === true,
+    };
+  })
   .handler(async ({ data }): Promise<SubmitViewingResult> => {
     const validated = validateViewingAppointment(data);
     if (!validated.ok) {
