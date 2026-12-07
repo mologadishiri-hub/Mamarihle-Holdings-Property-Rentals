@@ -26,6 +26,8 @@ type SubmitInput = ViewingAppointmentInput & {
 // Every successful or duplicate submission gets this same reply, so a visitor can never
 // learn whether someone else's enquiry exists.
 const ACCEPTED = { ok: true } as const;
+const UNAVAILABLE_MESSAGE =
+  "We couldn't submit your request right now. Please try again later or message us on WhatsApp.";
 
 async function sha256Hex(value: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -62,32 +64,46 @@ export const submitViewingAppointment = createServerFn({ method: "POST" })
     const { getRequestIP } = await import("@tanstack/react-start/server");
 
     // Same one-time form code already saved → treat as success (double click / retry).
-    const { data: existing } = await supabaseAdmin
+    const { data: existing, error: existingError } = await supabaseAdmin
       .from("viewing_appointments")
       .select("id")
       .eq("submission_token", data.submissionToken)
       .maybeSingle();
+    if (existingError) {
+      console.error("Enquiry check failed:", existingError.message);
+      return { ok: false, error: UNAVAILABLE_MESSAGE };
+    }
     if (existing) return ACCEPTED;
 
-    // Rate limit by a hashed (never stored raw) client address.
-    const ip = getRequestIP({ xForwardedFor: true }) ?? "unknown";
+    // Rate limit by a hashed (never stored raw) client address. Caller-controlled
+    // forwarded headers are never trusted; without a runtime-provided address we refuse.
+    const ip = getRequestIP()?.trim();
+    if (!ip) return { ok: false, error: UNAVAILABLE_MESSAGE };
     const ipHash = await sha256Hex(`mamarihle-viewings:${ip}`);
     const longest = Math.max(...RATE_LIMITS.map((l) => l.windowMs));
     const since = new Date(now - longest).toISOString();
-    await supabaseAdmin.from("viewing_submission_attempts").delete().lt("created_at", since);
     const { data: attempts, error: attemptsError } = await supabaseAdmin
       .from("viewing_submission_attempts")
       .select("created_at")
       .eq("ip_hash", ipHash)
       .gte("created_at", since);
-    if (attemptsError) console.error("Rate-limit lookup failed:", attemptsError.message);
-    if (isRateLimited((attempts ?? []).map((a) => Date.parse(a.created_at)), now)) {
+    if (attemptsError || !attempts) {
+      console.error("Rate-limit lookup failed:", attemptsError?.message);
+      return { ok: false, error: UNAVAILABLE_MESSAGE };
+    }
+    if (isRateLimited(attempts.map((x) => Date.parse(x.created_at)), now)) {
       return { ok: false, error: RATE_LIMIT_MESSAGE };
     }
-    await supabaseAdmin.from("viewing_submission_attempts").insert({ ip_hash: ipHash });
+    const { error: recordError } = await supabaseAdmin
+      .from("viewing_submission_attempts")
+      .insert({ ip_hash: ipHash });
+    if (recordError) {
+      console.error("Rate-limit record failed:", recordError.message);
+      return { ok: false, error: UNAVAILABLE_MESSAGE };
+    }
 
     // Identical enquiry recently → do not save twice.
-    const { data: dup } = await supabaseAdmin
+    const { data: dup, error: dupError } = await supabaseAdmin
       .from("viewing_appointments")
       .select("id")
       .eq("phone", validated.data.phone)
@@ -96,6 +112,10 @@ export const submitViewingAppointment = createServerFn({ method: "POST" })
       .gte("created_at", new Date(now - DUPLICATE_WINDOW_MS).toISOString())
       .limit(1)
       .maybeSingle();
+    if (dupError) {
+      console.error("Enquiry check failed:", dupError.message);
+      return { ok: false, error: UNAVAILABLE_MESSAGE };
+    }
     if (dup) return ACCEPTED;
 
     const { data: row, error } = await supabaseAdmin
