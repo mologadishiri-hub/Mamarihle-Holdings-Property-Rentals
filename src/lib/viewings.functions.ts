@@ -14,7 +14,7 @@ import {
 } from "@/lib/viewings.guard";
 
 export type SubmitViewingResult =
-  | { ok: true; id: string; createdAt: string }
+  | { ok: true }
   | { ok: false; error: string };
 
 type SubmitInput = ViewingAppointmentInput & {
@@ -22,6 +22,10 @@ type SubmitInput = ViewingAppointmentInput & {
   website: string;
   formStartedAt: number;
 };
+
+// Every successful or duplicate submission gets this same reply, so a visitor can never
+// learn whether someone else's enquiry exists.
+const ACCEPTED = { ok: true } as const;
 
 async function sha256Hex(value: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -60,10 +64,10 @@ export const submitViewingAppointment = createServerFn({ method: "POST" })
     // Same one-time form code already saved → treat as success (double click / retry).
     const { data: existing } = await supabaseAdmin
       .from("viewing_appointments")
-      .select("id, created_at")
+      .select("id")
       .eq("submission_token", data.submissionToken)
       .maybeSingle();
-    if (existing) return { ok: true, id: existing.id, createdAt: existing.created_at };
+    if (existing) return ACCEPTED;
 
     // Rate limit by a hashed (never stored raw) client address.
     const ip = getRequestIP({ xForwardedFor: true }) ?? "unknown";
@@ -85,14 +89,14 @@ export const submitViewingAppointment = createServerFn({ method: "POST" })
     // Identical enquiry recently → do not save twice.
     const { data: dup } = await supabaseAdmin
       .from("viewing_appointments")
-      .select("id, created_at")
+      .select("id")
       .eq("phone", validated.data.phone)
       .eq("location_slug", validated.data.locationSlug)
       .eq("preferred_date", validated.data.preferredDate)
       .gte("created_at", new Date(now - DUPLICATE_WINDOW_MS).toISOString())
       .limit(1)
       .maybeSingle();
-    if (dup) return { ok: true, id: dup.id, createdAt: dup.created_at };
+    if (dup) return ACCEPTED;
 
     const { data: row, error } = await supabaseAdmin
       .from("viewing_appointments")
@@ -111,15 +115,15 @@ export const submitViewingAppointment = createServerFn({ method: "POST" })
         privacy_acknowledged: validated.data.privacyAcknowledged,
         submission_token: data.submissionToken,
       })
-      .select("id, created_at")
+      .select("id")
       .single();
 
     if (error || !row) {
       if (error?.code === "23505") {
         const { data: again } = await supabaseAdmin
-          .from("viewing_appointments").select("id, created_at")
+          .from("viewing_appointments").select("id")
           .eq("submission_token", data.submissionToken).maybeSingle();
-        if (again) return { ok: true, id: again.id, createdAt: again.created_at };
+        if (again) return ACCEPTED;
       }
       console.error("Failed to save viewing appointment:", error?.message);
       return {
@@ -127,5 +131,5 @@ export const submitViewingAppointment = createServerFn({ method: "POST" })
         error: "Could not save your viewing request right now. Please try again or reach us on WhatsApp.",
       };
     }
-    return { ok: true, id: row.id, createdAt: row.created_at };
+    return ACCEPTED;
   });
