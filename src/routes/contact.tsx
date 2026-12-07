@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -93,6 +93,10 @@ function ContactPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [formStartedAt] = useState(() => Date.now());
+  const [submissionToken] = useState(() => crypto.randomUUID());
+  const inFlight = useRef(false);
 
   const selectedLocationName =
     PROPERTY_LOCATIONS.find((l) => l.slug === location)?.name ?? location;
@@ -139,10 +143,14 @@ function ContactPage() {
       return;
     }
 
+    if (inFlight.current) return;
+    inFlight.current = true;
     setError(null);
     setSubmitting(true);
     try {
-      const result = await saveViewing({ data: payload });
+      const result = await saveViewing({
+        data: { ...payload, submissionToken, website: honeypot, formStartedAt },
+      });
       if (!result.ok) {
         setError(result.error);
         return;
@@ -152,6 +160,7 @@ function ContactPage() {
     } catch {
       setError("Could not submit your viewing request right now. Please try again or reach us on WhatsApp.");
     } finally {
+      inFlight.current = false;
       setSubmitting(false);
     }
   };
@@ -241,6 +250,19 @@ function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label>
+                    Website
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </label>
+                </div>
                 {error && (
                   <div
                     role="alert"

@@ -33,3 +33,5 @@ use the editor.
 
 - **Centralized rental catalogue (`src/data/properties.ts`)**: All locations, room listings, availability statuses, gallery slides, and business contact fields live in one typed module so new locations or rooms can be added and updated without touching page components.
 - **Multi-page TanStack Router structure**: Home (`/`), About Us (`/about`), Our Properties (`/properties`), Available Rooms (`/rooms`), and Contact & Enquiries (`/contact`) are separate routes sharing the `SiteLayout` shell in `src/routes/__root.tsx`, using typed search parameters to pre-fill room enquiries.
+
+- **Booking-form abuse rules live in `src/lib/viewings.guard.ts`** (pure, unit-tested); the server function enforces honeypot/min-fill-time, hashed-IP rate limits in `viewing_submission_attempts`, and one-time `submission_token` dedupe. Why: the hosting has no built-in rate limiter, and keeping the rules pure keeps them testable.

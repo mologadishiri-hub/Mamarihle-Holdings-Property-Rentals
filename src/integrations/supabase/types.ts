@@ -30,6 +30,7 @@ export type Database = {
           preferred_time: string
           privacy_acknowledged: boolean
           room_interest: string | null
+          submission_token: string | null
         }
         ComputedFields: never
         Insert: {
@@ -47,6 +48,7 @@ export type Database = {
           preferred_time: string
           privacy_acknowledged?: boolean
           room_interest?: string | null
+          submission_token?: string | null
         }
         Update: {
           created_at?: string
@@ -63,6 +65,26 @@ export type Database = {
           preferred_time?: string
           privacy_acknowledged?: boolean
           room_interest?: string | null
+          submission_token?: string | null
+        }
+        Relationships: []
+      }
+      viewing_submission_attempts: {
+        Row: {
+          created_at: string
+          id: string
+          ip_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_hash: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_hash?: string
         }
         Relationships: []
       }
