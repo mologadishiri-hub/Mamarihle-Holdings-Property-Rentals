@@ -68,7 +68,7 @@ function HomePage() {
                   </Link>
                 </Button>
                 <Button asChild variant="outlineIvory" size="lg">
-                  <Link to="/contact">Book a Viewing</Link>
+                  <Link to="/book-a-viewing">Book a Viewing</Link>
                 </Button>
               </div>
             </div>
@@ -270,7 +270,7 @@ function HomePage() {
             </p>
           </div>
           <Button asChild variant="outlineGold">
-            <Link to="/contact">
+            <Link to="/book-a-viewing">
               Book a Viewing
               <ArrowRight className="h-4 w-4" />
             </Link>

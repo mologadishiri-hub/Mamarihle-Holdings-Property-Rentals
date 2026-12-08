@@ -74,7 +74,7 @@ export function RoomCard({ room }: RoomCardProps) {
         <div className="mt-auto pt-5">
           <Button asChild variant={isOccupied ? "outlineGold" : "gold"} className="w-full">
             <Link
-              to="/contact"
+              to="/book-a-viewing"
               search={{ location: room.locationSlug, room: room.title }}
             >
               {isOccupied ? "Register Interest" : "Book a Viewing"}

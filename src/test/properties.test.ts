@@ -78,13 +78,21 @@ describe("Mamarihle Holdings catalogue and routing rules", () => {
     }
   });
 
-  it("matches all six website pages including policies", () => {
+  it("matches all seven website pages including policies", () => {
     const router = createRouter({
       routeTree,
       context: { queryClient: new QueryClient() },
     });
 
-    for (const path of ["/", "/about", "/properties", "/rooms", "/contact", "/policies"]) {
+    for (const path of [
+      "/",
+      "/about",
+      "/properties",
+      "/rooms",
+      "/book-a-viewing",
+      "/contact",
+      "/policies",
+    ]) {
       const matches = router.matchRoutes(path);
       expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     }

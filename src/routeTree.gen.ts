@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BookAViewingRouteImport } from './routes/book-a-viewing'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as PropertiesRouteImport } from './routes/properties'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookAViewingRoute = BookAViewingRouteImport.update({
+  id: '/book-a-viewing',
+  path: '/book-a-viewing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -50,6 +56,7 @@ const RoomsRoute = RoomsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book-a-viewing': typeof BookAViewingRoute
   '/contact': typeof ContactRoute
   '/policies': typeof PoliciesRoute
   '/properties': typeof PropertiesRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book-a-viewing': typeof BookAViewingRoute
   '/contact': typeof ContactRoute
   '/policies': typeof PoliciesRoute
   '/properties': typeof PropertiesRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book-a-viewing': typeof BookAViewingRoute
   '/contact': typeof ContactRoute
   '/policies': typeof PoliciesRoute
   '/properties': typeof PropertiesRoute
@@ -75,13 +84,27 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/contact' | '/policies' | '/properties' | '/rooms'
+    | '/'
+    | '/about'
+    | '/book-a-viewing'
+    | '/contact'
+    | '/policies'
+    | '/properties'
+    | '/rooms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/policies' | '/properties' | '/rooms'
+  to:
+    | '/'
+    | '/about'
+    | '/book-a-viewing'
+    | '/contact'
+    | '/policies'
+    | '/properties'
+    | '/rooms'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/book-a-viewing'
     | '/contact'
     | '/policies'
     | '/properties'
@@ -91,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BookAViewingRoute: typeof BookAViewingRoute
   ContactRoute: typeof ContactRoute
   PoliciesRoute: typeof PoliciesRoute
   PropertiesRoute: typeof PropertiesRoute
@@ -111,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-a-viewing': {
+      id: '/book-a-viewing'
+      path: '/book-a-viewing'
+      fullPath: '/book-a-viewing'
+      preLoaderRoute: typeof BookAViewingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -147,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BookAViewingRoute: BookAViewingRoute,
   ContactRoute: ContactRoute,
   PoliciesRoute: PoliciesRoute,
   PropertiesRoute: PropertiesRoute,

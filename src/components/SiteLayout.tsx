@@ -68,7 +68,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
             <Button asChild variant="gold" size="sm">
-              <Link to="/contact">Book a Viewing</Link>
+              <Link to="/book-a-viewing">Book a Viewing</Link>
             </Button>
           </nav>
 
@@ -104,7 +104,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               ))}
               <div className="pt-3">
                 <Button asChild variant="gold" className="w-full">
-                  <Link to="/contact" onClick={() => setMobileOpen(false)}>
+                  <Link to="/book-a-viewing" onClick={() => setMobileOpen(false)}>
                     Book a Viewing
                   </Link>
                 </Button>
