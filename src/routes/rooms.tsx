@@ -77,7 +77,7 @@ function RoomsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80">
             Three locations — White City, Vusimuzi, and Mhluzi — with different rooms to
-            accommodate everyone's affordability (R700 – R2,500 / month).
+            accommodate everyone's affordability (R1,200 – R2,500 / month).
           </p>
         </div>
       </section>
@@ -87,7 +87,7 @@ function RoomsPage() {
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
           <p>
             <strong>Pricing &amp; Facilities Notice:</strong> Monthly rentals follow the confirmed
-            bands for each area — White City R1,600–R2,400, Vusimuzi R700–R1,400, and Mhluzi
+            bands for each area — White City R1,600–R2,400, Vusimuzi R1,200–R1,400, and Mhluzi
             R2,400–R2,500. Every Mhluzi room includes a private shower, toilet, built-in wardrobe,
             and kitchenette. Facilities at White City and Vusimuzi are indicative and confirmed
             during viewing. Please contact us to confirm current room availability.

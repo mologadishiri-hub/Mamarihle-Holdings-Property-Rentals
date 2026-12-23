@@ -34,7 +34,7 @@ describe("Mamarihle Holdings catalogue and routing rules", () => {
 
     expect(bands).toEqual({
       "white-city": [1600, 2400],
-      vusimuzi: [700, 1400],
+      vusimuzi: [1200, 1400],
       mhluzi: [2400, 2500],
     });
   });
@@ -67,11 +67,11 @@ describe("Mamarihle Holdings catalogue and routing rules", () => {
     }
   });
 
-  it("keeps all rentals within the R700 to R2,500 overall range", () => {
+  it("keeps all rentals within the R1,200 to R2,500 overall range", () => {
     const rents = ROOM_LISTINGS.map((r) => r.monthlyRentZar).sort((a, b) => a - b);
-    expect(rents).toEqual([700, 1400, 1600, 2400, 2400, 2500]);
+    expect(rents).toEqual([1200, 1400, 1600, 2400, 2400, 2500]);
     for (const room of ROOM_LISTINGS) {
-      expect(room.monthlyRentZar).toBeGreaterThanOrEqual(700);
+      expect(room.monthlyRentZar).toBeGreaterThanOrEqual(1200);
       expect(room.monthlyRentZar).toBeLessThanOrEqual(2500);
       expect(room.title.toLowerCase()).not.toContain("sample");
       expect(room.description.toLowerCase()).not.toContain("sample");

@@ -175,7 +175,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 ))}
               </ul>
               <p className="mt-4 text-xs text-taupe/80">
-                Monthly rentals: R700 – R2,500 across White City, Vusimuzi, and Mhluzi.
+                Monthly rentals: R1,200 – R2,500 across White City, Vusimuzi, and Mhluzi.
               </p>
             </div>
 

@@ -110,8 +110,8 @@ export const PROPERTY_LOCATIONS: PropertyLocation[] = [
     summary:
       "Quiet, accessible rental accommodation offering straightforward living spaces for individuals and couples relocating to the area.",
     generalAreaNote: "General area: Vusimuzi (exact street address shared on confirmed viewing).",
-    indicativeRange: "R700 – R1,400 / month",
-    priceBand: { minZar: 700, maxZar: 1400 },
+    indicativeRange: "R1,200 – R1,400 / month",
+    priceBand: { minZar: 1200, maxZar: 1400 },
     standardFacilities: [],
   },
   {
@@ -171,7 +171,7 @@ export const ROOM_LISTINGS: RoomListing[] = [
     title: "Essential Single Room",
     locationSlug: "vusimuzi",
     locationName: "Vusimuzi",
-    monthlyRentZar: 700,
+    monthlyRentZar: 1200,
     occupancy: "Single individual",
     availability: "unconfirmed",
     description:

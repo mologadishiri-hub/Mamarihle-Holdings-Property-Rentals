@@ -32,7 +32,7 @@ const COMMITMENTS = [
     icon: Home,
     title: "Accessible Monthly Pricing",
     description:
-      "Monthly rentals from R700 to R2,500, with a clear price band published for every location and the facilities listed for each room.",
+      "Monthly rentals from R1,200 to R2,500, with a clear price band published for every location and the facilities listed for each room.",
   },
   {
     icon: ShieldCheck,
