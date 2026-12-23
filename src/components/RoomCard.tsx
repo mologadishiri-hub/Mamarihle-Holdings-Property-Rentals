@@ -3,6 +3,7 @@ import { ArrowRight, Check, MapPin, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatRand, type RoomListing } from "@/data/properties";
 import { cn } from "@/lib/utils";
+import { trackClick } from "@/lib/tracking";
 
 interface RoomCardProps {
   room: RoomListing;
@@ -76,6 +77,7 @@ export function RoomCard({ room }: RoomCardProps) {
             <Link
               to="/book-a-viewing"
               search={{ location: room.locationSlug, room: room.title }}
+              onClick={() => trackClick(isOccupied ? "Register Interest" : "Book a Viewing")}
             >
               {isOccupied ? "Register Interest" : "Book a Viewing"}
               <ArrowRight className="h-4 w-4" />

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
 import { GoldParticles } from "@/components/GoldParticles";
 import { RevealSection } from "@/components/RevealSection";
 import {
@@ -10,6 +11,7 @@ import {
   RENTAL_PROCESS_STEPS,
   buildWhatsAppUrl,
 } from "@/data/properties";
+import { trackClick } from "@/lib/tracking";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -75,6 +77,7 @@ function ContactPage() {
                   {BUSINESS_CONTACT.phoneDisplay ? (
                     <a
                       href={`tel:${BUSINESS_CONTACT.phoneDisplay.replace(/\s+/g, "")}`}
+                      onClick={() => trackClick("Phone")}
                       className="font-medium text-ivory transition-colors hover:text-gold"
                     >
                       {BUSINESS_CONTACT.phoneDisplay}
@@ -87,6 +90,7 @@ function ContactPage() {
                       <p className="text-xs text-taupe">Alternative Phone</p>
                       <a
                         href={`tel:${BUSINESS_CONTACT.altPhoneDisplay.replace(/\s+/g, "")}`}
+                        onClick={() => trackClick("Alternative Phone")}
                         className="font-medium text-ivory transition-colors hover:text-gold"
                       >
                         {BUSINESS_CONTACT.altPhoneDisplay}
@@ -102,6 +106,7 @@ function ContactPage() {
                   {BUSINESS_CONTACT.email ? (
                     <a
                       href={`mailto:${BUSINESS_CONTACT.email}`}
+                      onClick={() => trackClick("Email")}
                       className="break-all font-medium text-ivory transition-colors hover:text-gold"
                     >
                       {BUSINESS_CONTACT.email}
@@ -123,7 +128,12 @@ function ContactPage() {
             <div className="mt-6 border-t border-gold/25 pt-5">
               {whatsappUrl ? (
                 <Button asChild variant="gold" className="w-full">
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackClick("WhatsApp")}
+                  >
                     <MessageCircle className="h-4 w-4" />
                     Enquire on WhatsApp
                   </a>
@@ -167,6 +177,10 @@ function ContactPage() {
             </ul>
           </div>
         </div>
+      </RevealSection>
+
+      <RevealSection className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <ContactEnquiryForm />
       </RevealSection>
 
       {/* How Renting Works: 5-Step Process */}

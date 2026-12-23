@@ -5,6 +5,7 @@ import { GoldParticles } from "@/components/GoldParticles";
 import { RevealSection } from "@/components/RevealSection";
 import { RoomCard } from "@/components/RoomCard";
 import { getRoomsByLocation, PROPERTY_LOCATIONS } from "@/data/properties";
+import { trackClick } from "@/lib/tracking";
 
 export const Route = createFileRoute("/properties")({
   head: () => ({
@@ -102,7 +103,11 @@ function PropertiesPage() {
                         : "Contact us to confirm availability"}
                     </span>
                     <Button asChild variant="outlineGold" size="sm">
-                      <Link to="/rooms" search={{ location: location.slug }}>
+                      <Link
+                        to="/rooms"
+                        search={{ location: location.slug }}
+                        onClick={() => trackClick(`Filter ${location.name} Rooms`)}
+                      >
                         Filter {location.name} Rooms
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>

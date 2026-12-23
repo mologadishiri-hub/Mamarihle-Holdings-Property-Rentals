@@ -9,6 +9,7 @@ import {
   PROPERTY_LOCATIONS,
   buildWhatsAppUrl,
 } from "@/data/properties";
+import { trackClick } from "@/lib/tracking";
 
 const NAV_LINKS = [
   { to: "/", label: "Home", exact: true },
@@ -63,12 +64,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     "text-muted-foreground hover:text-charcoal after:scale-x-0 after:opacity-0 hover:after:scale-x-100 hover:after:opacity-60",
                 }}
                 className="relative py-1 text-sm transition-colors after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[2px] after:origin-left after:bg-gold after:transition-all after:duration-200"
+                onClick={() => trackClick(item.label)}
               >
                 {item.label}
               </Link>
             ))}
             <Button asChild variant="gold" size="sm">
-              <Link to="/book-a-viewing">Book a Viewing</Link>
+              <Link to="/book-a-viewing" onClick={() => trackClick("Book a Viewing")}>Book a Viewing</Link>
             </Button>
           </nav>
 
@@ -97,14 +99,23 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   activeProps={{ className: "bg-gold/15 text-charcoal font-semibold" }}
                   inactiveProps={{ className: "text-muted-foreground hover:bg-secondary/70" }}
                   className="rounded-md px-3 py-2.5 text-sm transition-colors"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => {
+                    trackClick(item.label);
+                    setMobileOpen(false);
+                  }}
                 >
                   {item.label}
                 </Link>
               ))}
               <div className="pt-3">
                 <Button asChild variant="gold" className="w-full">
-                  <Link to="/book-a-viewing" onClick={() => setMobileOpen(false)}>
+                  <Link
+                    to="/book-a-viewing"
+                    onClick={() => {
+                      trackClick("Book a Viewing");
+                      setMobileOpen(false);
+                    }}
+                  >
                     Book a Viewing
                   </Link>
                 </Button>
@@ -151,7 +162,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <ul className="mt-4 space-y-2.5 text-sm text-taupe">
                 {NAV_LINKS.map((item) => (
                   <li key={item.to}>
-                    <Link to={item.to} className="transition-colors hover:text-gold">
+                    <Link
+                      to={item.to}
+                      className="transition-colors hover:text-gold"
+                      onClick={() => trackClick(item.label)}
+                    >
                       {item.label}
                     </Link>
                   </li>
@@ -188,6 +203,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     <div className="space-y-1">
                       <a
                         href={`tel:${BUSINESS_CONTACT.phoneDisplay.replace(/\s+/g, "")}`}
+                        onClick={() => trackClick("Phone")}
                         className="block transition-colors hover:text-gold"
                       >
                         {BUSINESS_CONTACT.phoneDisplay}
@@ -195,6 +211,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       {BUSINESS_CONTACT.altPhoneDisplay && (
                         <a
                           href={`tel:${BUSINESS_CONTACT.altPhoneDisplay.replace(/\s+/g, "")}`}
+                          onClick={() => trackClick("Alternative Phone")}
                           className="block transition-colors hover:text-gold"
                         >
                           {BUSINESS_CONTACT.altPhoneDisplay}
@@ -208,6 +225,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                     <a
                       href={`mailto:${BUSINESS_CONTACT.email}`}
+                      onClick={() => trackClick("Email")}
                       className="break-words text-xs transition-colors hover:text-gold sm:text-[13px]"
                     >
                       {BUSINESS_CONTACT.email}
@@ -220,6 +238,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       href={footerWhatsAppUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackClick("WhatsApp")}
                       className="inline-flex items-center gap-2 rounded-md border border-gold/45 bg-gold/10 px-3 py-1.5 text-xs font-semibold text-gold-soft transition-colors hover:border-gold hover:bg-gold hover:text-charcoal-deep"
                     >
                       <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />

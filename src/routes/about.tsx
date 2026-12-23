@@ -4,6 +4,7 @@ import logoAsset from "@/assets/mamarihle-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { GoldParticles } from "@/components/GoldParticles";
 import { RevealSection } from "@/components/RevealSection";
+import { trackClick } from "@/lib/tracking";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -134,13 +135,15 @@ function AboutPage() {
 
           <div className="mt-12 flex flex-wrap gap-4">
             <Button asChild variant="gold" size="lg">
-              <Link to="/rooms">
+              <Link to="/rooms" onClick={() => trackClick("View Available Rooms")}>
                 View Available Rooms
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button asChild variant="outlineGold" size="lg">
-              <Link to="/properties">Explore Our Locations</Link>
+              <Link to="/properties" onClick={() => trackClick("Explore Our Locations")}>
+                Explore Our Locations
+              </Link>
             </Button>
           </div>
         </div>

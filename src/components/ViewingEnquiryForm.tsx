@@ -12,6 +12,7 @@ import {
   type LocationSlug,
 } from "@/data/properties";
 import { submitViewingAppointment } from "@/lib/viewings.functions";
+import { trackClick } from "@/lib/tracking";
 import {
   PREFERRED_CONTACT_METHODS,
   VIEWING_TIME_SLOTS,
@@ -158,7 +159,12 @@ export function ViewingEnquiryForm({ initialLocation, initialRoom }: ViewingEnqu
               <div className="mt-4 flex flex-wrap gap-3">
                 {whatsappUrl && (
                   <Button asChild variant="gold" size="sm">
-                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackClick("WhatsApp")}
+                    >
                       <MessageCircle className="h-4 w-4" />
                       Follow Up on WhatsApp
                     </a>

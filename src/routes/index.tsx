@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { GoldParticles } from "@/components/GoldParticles";
 import { RevealSection } from "@/components/RevealSection";
 import { RoomCard } from "@/components/RoomCard";
+import { trackClick } from "@/lib/tracking";
 import { PROPERTY_LOCATIONS, RENTAL_PROCESS_STEPS, ROOM_LISTINGS } from "@/data/properties";
 
 export const Route = createFileRoute("/")({
@@ -56,13 +57,15 @@ function HomePage() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button asChild variant="gold" size="lg">
-                  <Link to="/rooms">
+                  <Link to="/rooms" onClick={() => trackClick("Browse Available Rooms")}>
                     Browse Available Rooms
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
                 <Button asChild variant="outlineIvory" size="lg">
-                  <Link to="/book-a-viewing">Book a Viewing</Link>
+                  <Link to="/book-a-viewing" onClick={() => trackClick("Book a Viewing")}>
+                    Book a Viewing
+                  </Link>
                 </Button>
               </div>
             </div>
@@ -115,7 +118,7 @@ function HomePage() {
             </p>
           </div>
           <Button asChild variant="outlineGold">
-            <Link to="/properties">
+            <Link to="/properties" onClick={() => trackClick("View All Locations")}>
               View All Locations
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -127,6 +130,7 @@ function HomePage() {
           <Link
             to="/rooms"
             search={{ location: "white-city" }}
+            onClick={() => trackClick("View rooms")}
             className="mh-bento-tile group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-charcoal p-7 text-ivory md:col-span-4"
           >
             <GoldParticles density={14} />
@@ -165,6 +169,7 @@ function HomePage() {
           <Link
             to="/rooms"
             search={{ location: "vusimuzi" }}
+            onClick={() => trackClick("Explore Vusimuzi")}
             className="mh-bento-tile group flex flex-col justify-between rounded-2xl border border-border bg-card p-7 md:col-span-3"
           >
             <div>
@@ -187,6 +192,7 @@ function HomePage() {
           <Link
             to="/rooms"
             search={{ location: "mhluzi" }}
+            onClick={() => trackClick("Explore Mhluzi")}
             className="mh-bento-tile group flex flex-col justify-between rounded-2xl border border-border bg-card p-7 md:col-span-3"
           >
             <div>
@@ -219,7 +225,7 @@ function HomePage() {
               </p>
             </div>
             <Button asChild variant="charcoal">
-              <Link to="/rooms">
+              <Link to="/rooms" onClick={() => trackClick("See All Rooms")}>
                 See All Rooms
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -245,7 +251,7 @@ function HomePage() {
             </p>
           </div>
           <Button asChild variant="outlineGold">
-            <Link to="/book-a-viewing">
+            <Link to="/book-a-viewing" onClick={() => trackClick("Book a Viewing")}>
               Book a Viewing
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -289,7 +295,7 @@ function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Button asChild variant="gold" size="lg">
-                <Link to="/contact">
+                <Link to="/contact" onClick={() => trackClick("Contact & Enquire")}>
                   Contact & Enquire
                   <ArrowRight className="h-4 w-4" />
                 </Link>
