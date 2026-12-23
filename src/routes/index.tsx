@@ -5,11 +5,7 @@ import { Button } from "@/components/ui/button";
 import { GoldParticles } from "@/components/GoldParticles";
 import { RevealSection } from "@/components/RevealSection";
 import { RoomCard } from "@/components/RoomCard";
-import {
-  PROPERTY_LOCATIONS,
-  RENTAL_PROCESS_STEPS,
-  ROOM_LISTINGS,
-} from "@/data/properties";
+import { PROPERTY_LOCATIONS, RENTAL_PROCESS_STEPS, ROOM_LISTINGS } from "@/data/properties";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,13 +48,11 @@ function HomePage() {
                 Mamarihle Holdings · Property Rentals
               </p>
               <h1 className="mt-4 font-serif text-4xl leading-[1.12] font-semibold text-ivory sm:text-5xl lg:text-6xl">
-                Affordable Accommodation.{" "}
-                <span className="italic text-gold-soft">A Place to Call Home.</span>
+                Affordable Accommodation. <span className="italic text-gold-soft">A Place to Call Home.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">
-                We provide well-maintained, affordable residential rooms for single working
-                individuals and couples across White City, Vusimuzi, and Mhluzi—with clear monthly
-                rentals from R700 to R2,500.
+                We provide well-maintained, affordable residential rooms for single working individuals and couples
+                across White City, Vusimuzi, and Mhluzi—with clear monthly rentals from R1200 to R2,600.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button asChild variant="gold" size="lg">
@@ -94,7 +88,7 @@ function HomePage() {
                       <p className="text-[11px] font-medium text-muted-foreground">Locations</p>
                     </div>
                     <div>
-                      <p className="font-serif text-xl font-semibold">R700+</p>
+                      <p className="font-serif text-xl font-semibold">R1200+</p>
                       <p className="text-[11px] font-medium text-muted-foreground">Monthly Rent</p>
                     </div>
                     <div>
@@ -117,8 +111,7 @@ function HomePage() {
               Accommodation Across Three Communities
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Explore our residential rental locations separately and view clear room facilities
-              before enquiring.
+              Explore our residential rental locations separately and view clear room facilities before enquiring.
             </p>
           </div>
           <Button asChild variant="outlineGold">
@@ -142,12 +135,8 @@ function HomePage() {
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 Location 01
               </span>
-              <h3 className="mt-3 font-serif text-3xl font-semibold text-ivory">
-                {PROPERTY_LOCATIONS[0]?.name}
-              </h3>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-ivory/80">
-                {PROPERTY_LOCATIONS[0]?.summary}
-              </p>
+              <h3 className="mt-3 font-serif text-3xl font-semibold text-ivory">{PROPERTY_LOCATIONS[0]?.name}</h3>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-ivory/80">{PROPERTY_LOCATIONS[0]?.summary}</p>
             </div>
             <div className="relative z-10 mt-8 flex items-center justify-between border-t border-gold/25 pt-4 text-xs font-medium text-gold-soft">
               <span>{PROPERTY_LOCATIONS[0]?.indicativeRange}</span>
@@ -161,12 +150,10 @@ function HomePage() {
           <div className="mh-bento-tile flex flex-col justify-between rounded-2xl border border-border bg-card p-7 md:col-span-2">
             <div>
               <Users className="h-6 w-6 text-gold" aria-hidden="true" />
-              <h3 className="mt-4 font-serif text-2xl font-semibold text-charcoal">
-                Built for Everyday Living
-              </h3>
+              <h3 className="mt-4 font-serif text-2xl font-semibold text-charcoal">Built for Everyday Living</h3>
               <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                Tailored for single working individuals, couples, and residents relocating to White
-                City, Vusimuzi, or Mhluzi.
+                Tailored for single working individuals, couples, and residents relocating to White City, Vusimuzi, or
+                Mhluzi.
               </p>
             </div>
             <p className="mt-6 border-t border-border pt-4 text-xs font-medium text-charcoal">
@@ -185,12 +172,8 @@ function HomePage() {
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 Location 02
               </span>
-              <h3 className="mt-3 font-serif text-2xl font-semibold text-charcoal">
-                {PROPERTY_LOCATIONS[1]?.name}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                {PROPERTY_LOCATIONS[1]?.summary}
-              </p>
+              <h3 className="mt-3 font-serif text-2xl font-semibold text-charcoal">{PROPERTY_LOCATIONS[1]?.name}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{PROPERTY_LOCATIONS[1]?.summary}</p>
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-xs font-medium text-charcoal">
               <span className="text-muted-foreground">{PROPERTY_LOCATIONS[1]?.indicativeRange}</span>
@@ -211,12 +194,8 @@ function HomePage() {
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 Location 03
               </span>
-              <h3 className="mt-3 font-serif text-2xl font-semibold text-charcoal">
-                {PROPERTY_LOCATIONS[2]?.name}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                {PROPERTY_LOCATIONS[2]?.summary}
-              </p>
+              <h3 className="mt-3 font-serif text-2xl font-semibold text-charcoal">{PROPERTY_LOCATIONS[2]?.name}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{PROPERTY_LOCATIONS[2]?.summary}</p>
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-xs font-medium text-charcoal">
               <span className="text-muted-foreground">{PROPERTY_LOCATIONS[2]?.indicativeRange}</span>
@@ -233,12 +212,10 @@ function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
-                Featured Accommodation
-              </h2>
+              <h2 className="font-serif text-3xl font-semibold text-charcoal sm:text-4xl">Featured Accommodation</h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Confirmed monthly rentals and facilities for each area, with room availability
-                updated as rooms become available.
+                Confirmed monthly rentals and facilities for each area, with room availability updated as rooms become
+                available.
               </p>
             </div>
             <Button asChild variant="charcoal">
@@ -261,12 +238,10 @@ function HomePage() {
       <RevealSection className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
-              How Renting Works
-            </h2>
+            <h2 className="font-serif text-3xl font-semibold text-charcoal sm:text-4xl">How Renting Works</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              View first, then apply directly — payment is made by bank transfer only after your
-              lease agreement is signed.
+              View first, then apply directly — payment is made by bank transfer only after your lease agreement is
+              signed.
             </p>
           </div>
           <Button asChild variant="outlineGold">
@@ -279,19 +254,12 @@ function HomePage() {
 
         <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {RENTAL_PROCESS_STEPS.map((item) => (
-            <li
-              key={item.step}
-              className="flex flex-col rounded-xl border border-border bg-card p-5"
-            >
+            <li key={item.step} className="flex flex-col rounded-xl border border-border bg-card p-5">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-charcoal font-serif text-sm font-semibold text-gold">
                 0{item.step}
               </span>
-              <h3 className="mt-4 font-serif text-lg font-semibold text-charcoal">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                {item.description}
-              </p>
+              <h3 className="mt-4 font-serif text-lg font-semibold text-charcoal">{item.title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{item.description}</p>
             </li>
           ))}
         </ol>
@@ -316,8 +284,8 @@ function HomePage() {
               Looking for Affordable Monthly Accommodation?
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ivory/80 sm:text-base">
-              Tell us your preferred area and occupancy requirements, and we will guide you on
-              current availability and viewing arrangements.
+              Tell us your preferred area and occupancy requirements, and we will guide you on current availability and
+              viewing arrangements.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Button asChild variant="gold" size="lg">
