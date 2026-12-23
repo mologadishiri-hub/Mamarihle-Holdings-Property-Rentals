@@ -1,6 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Calendar, CheckCircle2, Info, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 
@@ -11,8 +10,7 @@ import {
   getRoomsByLocation,
   type LocationSlug,
 } from "@/data/properties";
-import { submitViewingAppointment } from "@/lib/viewings.functions";
-import { trackClick } from "@/lib/tracking";
+import { sendEnquiry, trackClick } from "@/lib/tracking";
 import {
   PREFERRED_CONTACT_METHODS,
   VIEWING_TIME_SLOTS,
@@ -26,7 +24,6 @@ type ViewingEnquiryFormProps = {
 };
 
 export function ViewingEnquiryForm({ initialLocation, initialRoom }: ViewingEnquiryFormProps) {
-  const saveViewing = useServerFn(submitViewingAppointment);
   const todayIso = getTodayIsoDate();
 
   const [fullName, setFullName] = useState("");
@@ -47,8 +44,6 @@ export function ViewingEnquiryForm({ initialLocation, initialRoom }: ViewingEnqu
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
-  const [formStartedAt] = useState(() => Date.now());
-  const [submissionToken] = useState(() => crypto.randomUUID());
   const inFlight = useRef(false);
 
   const selectedLocationName =
@@ -75,6 +70,7 @@ export function ViewingEnquiryForm({ initialLocation, initialRoom }: ViewingEnqu
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (honeypot.trim() || inFlight.current) return;
     const payload = {
       fullName,
       phone,
@@ -101,15 +97,28 @@ export function ViewingEnquiryForm({ initialLocation, initialRoom }: ViewingEnqu
     setError(null);
     setSubmitting(true);
     try {
-      const result = await saveViewing({
-        data: { ...payload, submissionToken, website: honeypot, formStartedAt },
+      await sendEnquiry({
+        name: check.data.fullName,
+        phone: check.data.phone,
+        area: selectedLocationName,
+        room: check.data.roomInterest,
+        message: check.data.notes ?? "",
       });
-      if (!result.ok) {
-        setError(result.error);
-        return;
-      }
+      setFullName("");
+      setPhone("");
+      setEmail("");
+      setPreferredContactMethod(PREFERRED_CONTACT_METHODS[0]);
+      setLocation(initialLocation ?? "white-city");
+      setOccupancy("Single individual");
+      setRoomInterest(initialRoom ?? "Any suitable room");
+      setExpectedMoveInDate("");
+      setPreferredDate("");
+      setPreferredTime(VIEWING_TIME_SLOTS[0]);
+      setMessage("");
+      setPrivacyAcknowledged(false);
+      setHoneypot("");
       setSubmitted(true);
-      toast.success("Viewing enquiry received — pending confirmation by Mamarihle Holdings.");
+      toast.success("Thank you! We have received your enquiry and will get back to you soon.");
     } catch {
       setError("Could not submit your viewing request right now. Please try again or reach us on WhatsApp.");
     } finally {
@@ -140,7 +149,7 @@ export function ViewingEnquiryForm({ initialLocation, initialRoom }: ViewingEnqu
       </div>
 
       {submitted ? (
-        <div className="mt-8 rounded-xl border border-gold/50 bg-gold/10 p-6">
+        <div role="status" className="mt-8 rounded-xl border border-gold/50 bg-gold/10 p-6">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
             <div>
@@ -148,13 +157,7 @@ export function ViewingEnquiryForm({ initialLocation, initialRoom }: ViewingEnqu
                 Viewing Enquiry Received (Pending Confirmation)
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-charcoal/85">
-                Thank you, <strong>{fullName}</strong>. Your viewing request for{" "}
-                <strong>{selectedLocationName}</strong> ({roomInterest}) on{" "}
-                <strong>{preferredDate}</strong> ({preferredTime}) has been recorded. Please
-                note that your appointment is <strong>not yet confirmed</strong> — Mamarihle
-                Holdings will contact you via <strong>{preferredContactMethod}</strong> (
-                {preferredContactMethod === "Email" ? email : phone}) to confirm availability,
-                your viewing slot, and the exact address.
+                Thank you! We have received your enquiry and will get back to you soon.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 {whatsappUrl && (

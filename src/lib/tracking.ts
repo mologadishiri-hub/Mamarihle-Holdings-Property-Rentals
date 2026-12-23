@@ -43,3 +43,20 @@ export function trackEnquiry(details: EnquiryDetails): void {
     message: details.message,
   });
 }
+
+// Enquiries await the transport only: a no-cors response is opaque, not readable.
+// Unlike click tracking, a rejected fetch must reach the form's error handler.
+export async function sendEnquiry(details: EnquiryDetails): Promise<void> {
+  await fetch(TRACKING_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: new URLSearchParams({
+      type: "enquiry",
+      name: details.name,
+      phone: details.phone,
+      area: details.area,
+      room: details.room,
+      message: details.message,
+    }),
+  });
+}
